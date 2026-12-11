@@ -1,0 +1,2033 @@
+<!DOCTYPE html>
+<html lang="th" class="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>เครื่องมือครู ศกร.ระดับตำบลขามทะเลสอ | ห้องเครื่องมือครู กศน. 2551</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Prompt & Sarabun -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Prompt', 'sans-serif'],
+                        body: ['Sarabun', 'sans-serif'],
+                    },
+                    colors: {
+                        navy: {
+                            800: '#1e3a8a',
+                            900: '#172554',
+                            950: '#0f172a',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
+        .dark ::-webkit-scrollbar-thumb { background: #475569; }
+        .card-lift { transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1); }
+        .card-lift:hover { transform: translateY(-3px); box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.08); }
+        .modal-backdrop { background-color: rgba(15, 23, 42, 0.65); backdrop-filter: blur(4px); }
+        
+        /* Flip Card Animation for Matching Game */
+        .perspective { perspective: 1000px; }
+        .preserve-3d { transform-style: preserve-3d; transition: transform 0.5s; }
+        .rotate-y-180 { transform: rotateY(180deg); }
+        .backface-hidden { backface-visibility: hidden; }
+
+        /* Print Styles for Worksheets & Certificates */
+        @media print {
+            body * { visibility: hidden; }
+            #print-area, #print-area * { visibility: visible; }
+            #print-area { position: fixed; left: 0; top: 0; width: 100%; background: white; color: black; padding: 20px; }
+        }
+    </style>
+</head>
+<body class="bg-slate-50 dark:bg-slate-950 text-slate-800 dark:text-slate-100 antialiased flex flex-col min-h-screen selection:bg-blue-600 selection:text-white">
+
+    <!-- Toast Notification Container -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-[60] flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- Hidden Print Area -->
+    <div id="print-area" class="hidden"></div>
+
+    <!-- ===================================================================== -->
+    <!-- TOP HEADER BAR (Inspired by TOOL TEACHER Layout - Zero Ads/Courses)   -->
+    <!-- ===================================================================== -->
+    <header class="sticky top-0 z-30 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 h-16 px-4 flex items-center justify-between gap-3">
+        <!-- Left: Mobile Menu Toggle + Logo -->
+        <div class="flex items-center gap-3 shrink-0">
+            <button onclick="toggleMobileSidebar()" class="lg:hidden w-10 h-10 rounded-xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-slate-600 dark:text-slate-300 hover:bg-slate-200">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+            <div onclick="resetToDashboard()" class="flex items-center gap-2.5 cursor-pointer">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-blue-600 to-indigo-700 text-white flex items-center justify-center shadow-sm">
+                    <i class="fa-solid fa-graduation-cap text-lg"></i>
+                </div>
+                <div class="leading-tight">
+                    <div class="font-bold text-sm sm:text-base text-slate-900 dark:text-white flex items-center gap-1.5">
+                        <span>ศกร.ตำบลขามทะเลสอ</span>
+                        <span class="hidden sm:inline-block text-[10px] font-semibold px-2 py-0.5 rounded-full bg-blue-100 dark:bg-blue-900/50 text-blue-700 dark:text-blue-300">กศน. 2551</span>
+                    </div>
+                    <p class="text-[11px] text-slate-500 dark:text-slate-400">ห้องเครื่องมือครู สกร.อำเภอขามทะเลสอ</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Center: Global Search Input (Ctrl + K) -->
+        <div class="flex-1 max-w-md mx-2 hidden sm:block">
+            <div class="relative flex items-center">
+                <i class="fa-solid fa-magnifying-glass absolute left-3.5 text-slate-400 text-sm"></i>
+                <input 
+                    type="text" 
+                    id="global-search" 
+                    oninput="handleSearch(this.value)"
+                    placeholder="ค้นหาเครื่องมือ, วิชา, เกมในห้องเรียน..." 
+                    class="w-full pl-9 pr-14 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 border border-transparent focus:border-blue-500 focus:bg-white dark:focus:bg-slate-900 text-sm outline-none transition"
+                >
+                <span class="absolute right-2.5 px-1.5 py-0.5 text-[10px] font-mono font-semibold text-slate-400 bg-white dark:bg-slate-700 rounded border border-slate-200 dark:border-slate-600">Ctrl K</span>
+            </div>
+        </div>
+
+        <!-- Right: Action Buttons (Stats, Theme, Student Roster - NO AI Courses) -->
+        <div class="flex items-center gap-2 shrink-0">
+            <button onclick="openStatsModal()" title="สถิติการใช้งานเครื่องมือ" class="px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs sm:text-sm font-medium flex items-center gap-1.5 transition">
+                <i class="fa-solid fa-chart-simple text-blue-600"></i>
+                <span class="hidden md:inline">สถิติ</span>
+            </button>
+            
+            <button onclick="toggleDarkMode()" title="สลับโหมดสว่าง/มืด" class="w-9 h-9 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-amber-400 flex items-center justify-center transition">
+                <i id="theme-icon" class="fa-solid fa-moon"></i>
+            </button>
+
+            <button onclick="openStudentModal()" class="px-3 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs sm:text-sm font-medium flex items-center gap-1.5 shadow-sm transition">
+                <i class="fa-solid fa-users"></i>
+                <span>นักศึกษา <span id="header-student-count" class="font-bold">25</span> คน</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- ===================================================================== -->
+    <!-- MAIN BODY: LEFT SIDEBAR + WORKSPACE                                   -->
+    <!-- ===================================================================== -->
+    <div class="flex flex-1 overflow-hidden relative">
+
+        <!-- Mobile Sidebar Backdrop -->
+        <div id="sidebar-backdrop" onclick="toggleMobileSidebar()" class="fixed inset-0 bg-slate-900/50 z-30 hidden lg:hidden"></div>
+
+        <!-- Left Sidebar (Clean Navigation - Zero Course Ads at Bottom) -->
+        <aside id="left-sidebar" class="fixed lg:static inset-y-0 left-0 z-40 w-64 bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 flex flex-col transform -translate-x-full lg:translate-x-0 transition-transform duration-200 h-[calc(100vh-4rem)] lg:h-auto overflow-y-auto shrink-0">
+            <div class="p-3 space-y-4 flex-1">
+                <!-- Home / Overview -->
+                <div>
+                    <button onclick="resetToDashboard()" id="nav-all" class="w-full flex items-center justify-between px-3 py-2.5 rounded-xl bg-blue-50 dark:bg-blue-900/30 text-blue-700 dark:text-blue-300 font-semibold text-sm transition">
+                        <span class="flex items-center gap-2.5"><i class="fa-solid fa-grip"></i> หน้าหลักรวมเครื่องมือ</span>
+                        <span class="text-xs px-2 py-0.5 rounded-full bg-blue-600 text-white">18</span>
+                    </button>
+                </div>
+
+                <!-- Group 1: เตรียมการสอน -->
+                <div class="space-y-1">
+                    <button onclick="toggleSidebarGroup('grp-prep')" class="w-full flex items-center justify-between px-2 py-1.5 text-xs font-bold text-slate-400 uppercase tracking-wider hover:text-slate-600">
+                        <span>1. เตรียมการสอน</span>
+                        <i id="icon-grp-prep" class="fa-solid fa-chevron-down text-[10px] transition-transform"></i>
+                    </button>
+                    <div id="grp-prep" class="space-y-1">
+                        <button onclick="openTool('lessonPlan')" class="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-sm text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+                            <i class="fa-solid fa-file-signature text-emerald-500 w-4 text-center"></i>
+                            <span>วางแผนการสอน กรต./พบกลุ่ม</span>
+                        </button>
+                        <button onclick="openTool('standards')" class="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-sm text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+                            <i class="fa-solid fa-compass text-teal-500 w-4 text-center"></i>
+                            <span>แนวทางและตัวชี้วัดทุกวิชา</span>
+                        </button>
+                        <button onclick="openTool('curriculumBank')" class="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-sm text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+                            <i class="fa-solid fa-book-bookmark text-blue-600 w-4 text-center"></i>
+                            <span>คลังเนื้อหาหลักสูตร กศน. 2551</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Group 2: สอนในห้องเรียน / กลุ่ม -->
+                <div class="space-y-1">
+                    <button onclick="toggleSidebarGroup('grp-teach')" class="w-full flex items-center justify-between px-2 py-1.5 text-xs font-bold text-slate-400 uppercase tracking-wider hover:text-slate-600">
+                        <span>2. สอนในห้องเรียน / กลุ่ม</span>
+                        <i id="icon-grp-teach" class="fa-solid fa-chevron-down text-[10px] transition-transform"></i>
+                    </button>
+                    <div id="grp-teach" class="space-y-1">
+                        <button onclick="openTool('gameCreator')" class="w-full flex items-center justify-between px-3 py-2 rounded-xl text-sm text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+                            <span class="flex items-center gap-2.5">
+                                <i class="fa-solid fa-wand-magic-sparkles text-orange-500 w-4 text-center"></i>
+                                <span>สร้างเกมจากเนื้อหาครู</span>
+                            </span>
+                            <span class="text-[10px] px-1.5 py-0.5 rounded bg-orange-100 text-orange-700 font-bold">เด่น</span>
+                        </button>
+                        <button onclick="launchGame('matching')" class="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-sm text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+                            <i class="fa-solid fa-clone text-purple-500 w-4 text-center"></i>
+                            <span>เกมจับคู่เปิดการ์ด</span>
+                        </button>
+                        <button onclick="launchGame('board')" class="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-sm text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+                            <i class="fa-solid fa-table-cells text-indigo-500 w-4 text-center"></i>
+                            <span>เกมกระดานคำถามชิงแต้ม</span>
+                        </button>
+                        <button onclick="launchGame('tugofwar')" class="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-sm text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+                            <i class="fa-solid fa-people-pulling text-rose-500 w-4 text-center"></i>
+                            <span>เกมดึงเชือกตอบเร็ว</span>
+                        </button>
+                        <button onclick="launchGame('balloon')" class="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-sm text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+                            <i class="fa-solid fa-wind text-sky-500 w-4 text-center"></i>
+                            <span>เกมทายคำลูกโป่งไม่แตก</span>
+                        </button>
+                        <button onclick="openTool('randomizer')" class="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-sm text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+                            <i class="fa-solid fa-shuffle text-amber-500 w-4 text-center"></i>
+                            <span>สุ่มชื่อ & แบ่งกลุ่มนักศึกษา</span>
+                        </button>
+                        <button onclick="openTool('timer')" class="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-sm text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+                            <i class="fa-solid fa-stopwatch text-pink-500 w-4 text-center"></i>
+                            <span>จับเวลาทำกิจกรรม</span>
+                        </button>
+                        <button onclick="openTool('flashcards')" class="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-sm text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+                            <i class="fa-solid fa-id-card text-cyan-600 w-4 text-center"></i>
+                            <span>บัตรคำศัพท์ / แฟลชการ์ด</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Group 3: วัดและประเมินผล -->
+                <div class="space-y-1">
+                    <button onclick="toggleSidebarGroup('grp-eval')" class="w-full flex items-center justify-between px-2 py-1.5 text-xs font-bold text-slate-400 uppercase tracking-wider hover:text-slate-600">
+                        <span>3. วัดและประเมินผล</span>
+                        <i id="icon-grp-eval" class="fa-solid fa-chevron-down text-[10px] transition-transform"></i>
+                    </button>
+                    <div id="grp-eval" class="space-y-1">
+                        <button onclick="openTool('nnetQuiz')" class="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-sm text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+                            <i class="fa-solid fa-file-circle-question text-rose-600 w-4 text-center"></i>
+                            <span>คลังข้อสอบ N-NET & ปลายภาค</span>
+                        </button>
+                        <button onclick="openTool('creditCalc')" class="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-sm text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+                            <i class="fa-solid fa-calculator text-emerald-600 w-4 text-center"></i>
+                            <span>คำนวณหน่วยกิตและ กพช.</span>
+                        </button>
+                        <button onclick="openTool('answerSheet')" class="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-sm text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+                            <i class="fa-solid fa-list-check text-violet-600 w-4 text-center"></i>
+                            <span>สร้างกระดาษคำตอบ (ฝน)</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Group 4: งานเอกสารและธุรการ -->
+                <div class="space-y-1">
+                    <button onclick="toggleSidebarGroup('grp-admin')" class="w-full flex items-center justify-between px-2 py-1.5 text-xs font-bold text-slate-400 uppercase tracking-wider hover:text-slate-600">
+                        <span>4. งานเอกสารและธุรการ</span>
+                        <i id="icon-grp-admin" class="fa-solid fa-chevron-down text-[10px] transition-transform"></i>
+                    </button>
+                    <div id="grp-admin" class="space-y-1">
+                        <button onclick="openTool('certificate')" class="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-sm text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+                            <i class="fa-solid fa-award text-amber-500 w-4 text-center"></i>
+                            <span>ทำเกียรติบัตรออนไลน์</span>
+                        </button>
+                        <button onclick="openTool('nameTags')" class="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-sm text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+                            <i class="fa-solid fa-id-badge text-blue-500 w-4 text-center"></i>
+                            <span>ป้ายชื่อ / ป้ายตั้งโต๊ะ</span>
+                        </button>
+                        <button onclick="openTool('customLinks')" class="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-sm text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+                            <i class="fa-solid fa-folder-plus text-slate-500 w-4 text-center"></i>
+                            <span>ลิงก์งาน ศกร.ตำบลขามทะเลสอ</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Clean Organization Footer in Sidebar (No Course Promotions) -->
+            <div class="p-3 m-3 rounded-2xl bg-slate-100 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 text-xs">
+                <div class="font-semibold text-slate-800 dark:text-slate-200 flex items-center gap-1.5">
+                    <i class="fa-solid fa-location-dot text-rose-500"></i>
+                    <span>ศกร.ระดับตำบลขามทะเลสอ</span>
+                </div>
+                <p class="text-slate-500 dark:text-slate-400 mt-1 leading-relaxed">
+                    สกร.ระดับอำเภอขามทะเลสอ<br>จ.นครราชสีมา (หลักสูตร กศน. 2551)
+                </p>
+            </div>
+        </aside>
+
+        <!-- ===================================================================== -->
+        <!-- MAIN WORKSPACE CONTENT                                                -->
+        <!-- ===================================================================== -->
+        <main class="flex-1 overflow-y-auto p-4 sm:p-6 lg:p-8 space-y-8">
+            
+            <!-- Mobile Search Bar -->
+            <div class="sm:hidden">
+                <div class="relative flex items-center">
+                    <i class="fa-solid fa-magnifying-glass absolute left-3.5 text-slate-400 text-sm"></i>
+                    <input type="text" oninput="handleSearch(this.value)" placeholder="ค้นหาเครื่องมือ, วิชา, เกม..." class="w-full pl-9 pr-4 py-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-sm outline-none">
+                </div>
+            </div>
+
+            <!-- 1. HERO ACTION CARDS (3 Cards Matching User Request & Screenshot) -->
+            <section class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+                
+                <!-- Card 1 (Orange): สร้างเกมจากเนื้อหาของครู -->
+                <div onclick="openTool('gameCreator')" class="group cursor-pointer rounded-3xl p-6 text-white bg-gradient-to-br from-orange-500 via-orange-600 to-amber-600 shadow-lg shadow-orange-500/20 relative overflow-hidden card-lift flex flex-col justify-between min-h-[195px]">
+                    <div class="absolute -right-6 -bottom-6 opacity-15 text-9xl pointer-events-none group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-gamepad"></i>
+                    </div>
+                    <div>
+                        <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/20 text-xs font-medium mb-3 backdrop-blur-sm">
+                            <i class="fa-solid fa-sparkles"></i>
+                            <span>ชุดคำถามปัจจุบัน: <span id="hero-active-deck-name" class="underline font-semibold">ทักษะการเรียนรู้ กศน.</span></span>
+                        </div>
+                        <h2 class="text-xl sm:text-2xl font-bold tracking-tight">สร้างเกมจากเนื้อหาของครู</h2>
+                        <p class="text-orange-50 text-xs sm:text-sm mt-1.5 leading-relaxed font-body">
+                            สร้างชุดคำถาม คำศัพท์ หรือจับคู่ ส่งเข้าเล่นได้ทันที 4 เกม (เปิดการ์ด, กระดานชิงแต้ม, ดึงเชือก, ลูกโป่ง)
+                        </p>
+                    </div>
+                    <div class="mt-4">
+                        <span class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white text-orange-600 font-bold text-xs sm:text-sm shadow-sm group-hover:bg-orange-50 transition">
+                            <span>สร้างเกม</span>
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Card 2 (Green): แนวทางการสอนและตัวชี้วัดทุกวิชา -->
+                <div onclick="openTool('standards')" class="group cursor-pointer rounded-3xl p-6 text-white bg-gradient-to-br from-emerald-600 via-teal-600 to-teal-800 shadow-lg shadow-emerald-600/20 relative overflow-hidden card-lift flex flex-col justify-between min-h-[195px]">
+                    <div class="absolute -right-6 -bottom-6 opacity-15 text-9xl pointer-events-none group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-compass"></i>
+                    </div>
+                    <div>
+                        <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/20 text-xs font-medium mb-3 backdrop-blur-sm">
+                            <i class="fa-solid fa-list-check"></i>
+                            <span>หลักสูตร กศน. 2551 (5 สาระการเรียนรู้)</span>
+                        </div>
+                        <h2 class="text-xl sm:text-2xl font-bold tracking-tight">แนวทางการสอนและตัวชี้วัดทุกวิชา</h2>
+                        <p class="text-emerald-50 text-xs sm:text-sm mt-1.5 leading-relaxed font-body">
+                            ดูมาตรฐานการเรียนรู้และผลการเรียนรู้ที่คาดหวัง ครบทั้งประถม ม.ต้น ม.ปลาย ส่งไปเขียนแผนการสอนได้ทันที
+                        </p>
+                    </div>
+                    <div class="mt-4">
+                        <span class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white text-emerald-700 font-bold text-xs sm:text-sm shadow-sm group-hover:bg-emerald-50 transition">
+                            <span>เปิดดู</span>
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Card 3 (Blue): คลังเนื้อหาตามหลักสูตร ส่งเข้าเกมได้ -->
+                <div onclick="openTool('curriculumBank')" class="group cursor-pointer rounded-3xl p-6 text-white bg-gradient-to-br from-blue-600 via-indigo-600 to-indigo-800 shadow-lg shadow-blue-600/20 relative overflow-hidden card-lift flex flex-col justify-between min-h-[195px]">
+                    <div class="absolute -right-6 -bottom-6 opacity-15 text-9xl pointer-events-none group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-book-open-reader"></i>
+                    </div>
+                    <div>
+                        <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/20 text-xs font-medium mb-3 backdrop-blur-sm">
+                            <i class="fa-solid fa-bolt"></i>
+                            <span>คลิกเดียวส่งเข้าเกม & พิมพ์ใบงาน</span>
+                        </div>
+                        <h2 class="text-xl sm:text-2xl font-bold tracking-tight">คลังเนื้อหาตามหลักสูตร ส่งเข้าเกมได้</h2>
+                        <p class="text-blue-50 text-xs sm:text-sm mt-1.5 leading-relaxed font-body">
+                            เนื้อหา กศน. ประถม - ม.ปลาย ครบ 5 สาระ เล่นเกม บัตรคำ หนังสือเรียน E-Book หรือพิมพ์ใบงานได้ทันที
+                        </p>
+                    </div>
+                    <div class="mt-4">
+                        <span class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white text-blue-700 font-bold text-xs sm:text-sm shadow-sm group-hover:bg-blue-50 transition">
+                            <span>เลือกเนื้อหา</span>
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </span>
+                    </div>
+                </div>
+
+            </section>
+
+            <!-- 2. CATEGORY FILTER BAR -->
+            <section class="flex items-center gap-2 overflow-x-auto pb-1 no-scrollbar">
+                <button onclick="filterCategory('all')" data-filter="all" class="filter-pill active px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-900 dark:bg-blue-600 text-white shadow-sm whitespace-nowrap transition">
+                    <i class="fa-solid fa-border-all mr-1.5"></i>ทั้งหมด (18)
+                </button>
+                <button onclick="filterCategory('prep')" data-filter="prep" class="filter-pill px-4 py-2 rounded-xl text-xs sm:text-sm font-medium bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:bg-slate-100 whitespace-nowrap transition">
+                    <span class="inline-block w-4 h-4 rounded-full bg-emerald-100 text-emerald-700 text-[10px] font-bold text-center leading-4 mr-1">1</span> เตรียมการสอน
+                </button>
+                <button onclick="filterCategory('teach')" data-filter="teach" class="filter-pill px-4 py-2 rounded-xl text-xs sm:text-sm font-medium bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:bg-slate-100 whitespace-nowrap transition">
+                    <span class="inline-block w-4 h-4 rounded-full bg-orange-100 text-orange-700 text-[10px] font-bold text-center leading-4 mr-1">2</span> สอนในห้องเรียน & เกม
+                </button>
+                <button onclick="filterCategory('eval')" data-filter="eval" class="filter-pill px-4 py-2 rounded-xl text-xs sm:text-sm font-medium bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:bg-slate-100 whitespace-nowrap transition">
+                    <span class="inline-block w-4 h-4 rounded-full bg-rose-100 text-rose-700 text-[10px] font-bold text-center leading-4 mr-1">3</span> วัดและประเมินผล
+                </button>
+                <button onclick="filterCategory('admin')" data-filter="admin" class="filter-pill px-4 py-2 rounded-xl text-xs sm:text-sm font-medium bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:bg-slate-100 whitespace-nowrap transition">
+                    <span class="inline-block w-4 h-4 rounded-full bg-blue-100 text-blue-700 text-[10px] font-bold text-center leading-4 mr-1">4</span> งานเอกสารและธุรการ
+                </button>
+            </section>
+
+            <!-- 3. FOUR CATEGORY SUMMARY CARDS (Matching Screenshot Grid) -->
+            <section id="category-overview-grid" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+                <!-- 1. เตรียมการสอน -->
+                <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 shadow-sm">
+                    <div class="flex items-center gap-2 mb-3">
+                        <span class="w-6 h-6 rounded-full bg-emerald-600 text-white text-xs font-bold flex items-center justify-center">1</span>
+                        <h3 class="font-bold text-slate-800 dark:text-white text-sm">เตรียมการสอน</h3>
+                    </div>
+                    <div class="space-y-2 text-xs">
+                        <button onclick="openTool('lessonPlan')" class="w-full flex items-center justify-between p-2 rounded-xl bg-slate-50 dark:bg-slate-800/60 hover:bg-emerald-50 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300 transition">
+                            <span><i class="fa-solid fa-file-pen text-emerald-600 mr-1.5"></i>วางแผนการสอน กรต./พบกลุ่ม</span>
+                            <span class="px-1.5 py-0.5 rounded bg-white dark:bg-slate-700 text-slate-500 font-semibold">ONIE</span>
+                        </button>
+                        <button onclick="openTool('standards')" class="w-full flex items-center justify-between p-2 rounded-xl bg-slate-50 dark:bg-slate-800/60 hover:bg-emerald-50 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300 transition">
+                            <span><i class="fa-solid fa-compass text-teal-600 mr-1.5"></i>ตัวชี้วัด 5 สาระ กศน. 2551</span>
+                            <span class="px-1.5 py-0.5 rounded bg-white dark:bg-slate-700 text-slate-500 font-semibold">3 ระดับ</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 2. สอนในห้องเรียน -->
+                <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 shadow-sm">
+                    <div class="flex items-center gap-2 mb-3">
+                        <span class="w-6 h-6 rounded-full bg-orange-500 text-white text-xs font-bold flex items-center justify-center">2</span>
+                        <h3 class="font-bold text-slate-800 dark:text-white text-sm">สอนในห้องเรียน / กลุ่ม</h3>
+                    </div>
+                    <div class="space-y-2 text-xs">
+                        <button onclick="openTool('gameCreator')" class="w-full flex items-center justify-between p-2 rounded-xl bg-slate-50 dark:bg-slate-800/60 hover:bg-orange-50 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300 transition">
+                            <span><i class="fa-solid fa-gamepad text-orange-500 mr-1.5"></i>เกมในห้องเรียนจากเนื้อหาครู</span>
+                            <span class="px-1.5 py-0.5 rounded bg-white dark:bg-slate-700 text-slate-500 font-semibold">4 เกม</span>
+                        </button>
+                        <button onclick="openTool('randomizer')" class="w-full flex items-center justify-between p-2 rounded-xl bg-slate-50 dark:bg-slate-800/60 hover:bg-orange-50 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300 transition">
+                            <span><i class="fa-solid fa-shuffle text-amber-500 mr-1.5"></i>สุ่มชื่อ & แบ่งกลุ่มนักศึกษา</span>
+                            <span class="px-1.5 py-0.5 rounded bg-white dark:bg-slate-700 text-slate-500 font-semibold">พร้อมใช้</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 3. วัดและประเมินผล -->
+                <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 shadow-sm">
+                    <div class="flex items-center gap-2 mb-3">
+                        <span class="w-6 h-6 rounded-full bg-rose-600 text-white text-xs font-bold flex items-center justify-center">3</span>
+                        <h3 class="font-bold text-slate-800 dark:text-white text-sm">วัดและประเมินผล</h3>
+                    </div>
+                    <div class="space-y-2 text-xs">
+                        <button onclick="openTool('nnetQuiz')" class="w-full flex items-center justify-between p-2 rounded-xl bg-slate-50 dark:bg-slate-800/60 hover:bg-rose-50 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300 transition">
+                            <span><i class="fa-solid fa-file-circle-question text-rose-600 mr-1.5"></i>ติวสอบ N-NET & ข้อสอบเก่า</span>
+                            <span class="px-1.5 py-0.5 rounded bg-white dark:bg-slate-700 text-slate-500 font-semibold">เฉลย</span>
+                        </button>
+                        <button onclick="openTool('creditCalc')" class="w-full flex items-center justify-between p-2 rounded-xl bg-slate-50 dark:bg-slate-800/60 hover:bg-rose-50 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300 transition">
+                            <span><i class="fa-solid fa-calculator text-emerald-600 mr-1.5"></i>คำนวณหน่วยกิต & กพช. 200 ชม.</span>
+                            <span class="px-1.5 py-0.5 rounded bg-white dark:bg-slate-700 text-slate-500 font-semibold">เกณฑ์จบ</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 4. งานเอกสารและธุรการ -->
+                <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 shadow-sm">
+                    <div class="flex items-center gap-2 mb-3">
+                        <span class="w-6 h-6 rounded-full bg-blue-600 text-white text-xs font-bold flex items-center justify-center">4</span>
+                        <h3 class="font-bold text-slate-800 dark:text-white text-sm">งานเอกสารและธุรการ</h3>
+                    </div>
+                    <div class="space-y-2 text-xs">
+                        <button onclick="openTool('certificate')" class="w-full flex items-center justify-between p-2 rounded-xl bg-slate-50 dark:bg-slate-800/60 hover:bg-blue-50 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300 transition">
+                            <span><i class="fa-solid fa-award text-amber-500 mr-1.5"></i>ทำเกียรติบัตร & ป้ายชื่อนักศึกษา</span>
+                            <span class="px-1.5 py-0.5 rounded bg-white dark:bg-slate-700 text-slate-500 font-semibold">พิมพ์ได้</span>
+                        </button>
+                        <button onclick="openTool('customLinks')" class="w-full flex items-center justify-between p-2 rounded-xl bg-slate-50 dark:bg-slate-800/60 hover:bg-blue-50 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300 transition">
+                            <span><i class="fa-solid fa-link text-blue-600 mr-1.5"></i>ลิงก์งาน ศกร.ตำบลขามทะเลสอ</span>
+                            <span id="card-custom-link-count" class="px-1.5 py-0.5 rounded bg-white dark:bg-slate-700 text-slate-500 font-semibold">0</span>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 4. RECOMMENDED & ALL TOOLS GRID -->
+            <section>
+                <div class="flex items-center justify-between mb-4">
+                    <div class="flex items-center gap-2.5">
+                        <div class="w-8 h-8 rounded-xl bg-amber-100 dark:bg-amber-900/40 text-amber-600 flex items-center justify-center">
+                            <i class="fa-solid fa-star"></i>
+                        </div>
+                        <div>
+                            <h2 class="font-bold text-slate-900 dark:text-white text-base sm:text-lg">เครื่องมือครูแนะนำ & ทั้งหมด</h2>
+                            <p class="text-xs text-slate-500 dark:text-slate-400">คลิกเปิดใช้งานได้ทันที รองรับการส่งข้อมูลข้ามเครื่องมือ</p>
+                        </div>
+                    </div>
+                    <span id="tools-counter" class="text-xs font-medium text-slate-500">แสดง 18 รายการ</span>
+                </div>
+
+                <div id="tools-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 xl:grid-cols-6 gap-4">
+                    <!-- Tool Cards rendered by JS -->
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- UNIVERSAL MODAL WORKSPACE                                             -->
+    <!-- ===================================================================== -->
+    <div id="workspace-modal" class="fixed inset-0 z-50 hidden modal-backdrop flex items-center justify-center p-2 sm:p-4 overflow-y-auto">
+        <div class="bg-white dark:bg-slate-900 rounded-3xl shadow-2xl max-w-5xl w-full max-h-[92vh] flex flex-col overflow-hidden border border-slate-200 dark:border-slate-700">
+            <!-- Modal Header -->
+            <div class="px-5 py-4 bg-slate-900 text-white flex items-center justify-between shrink-0">
+                <div class="flex items-center gap-3">
+                    <div id="modal-header-icon" class="w-10 h-10 rounded-xl bg-blue-600 flex items-center justify-center text-lg">
+                        <i class="fa-solid fa-toolbox"></i>
+                    </div>
+                    <div>
+                        <h3 id="modal-header-title" class="font-bold text-base sm:text-lg">ชื่อเครื่องมือ</h3>
+                        <p id="modal-header-sub" class="text-xs text-slate-300">รายละเอียด</p>
+                    </div>
+                </div>
+                <button onclick="closeWorkspaceModal()" class="w-9 h-9 rounded-xl bg-white/10 hover:bg-white/20 flex items-center justify-center text-white transition">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+
+            <!-- Modal Dynamic Body -->
+            <div id="modal-workspace-body" class="p-4 sm:p-6 overflow-y-auto flex-1 font-body">
+                <!-- Content injected dynamically -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // =========================================================================
+        // 1. GLOBAL STATE & SAMPLE DATA (หลักสูตร กศน. 2551 - ศกร.ตำบลขามทะเลสอ)
+        // =========================================================================
+        
+        // Active Game Dataset (Can be updated by Card 1 "สร้างเกมจากเนื้อหาของครู" or Card 3 "คลังเนื้อหาตามหลักสูตร")
+        let activeGameDeck = {
+            title: 'ทักษะการเรียนรู้และเศรษฐกิจพอเพียง (กศน. 2551)',
+            level: 'ม.ต้น / ม.ปลาย',
+            subjectCode: 'ทร21001 / ทช21001',
+            items: [
+                { term: 'SDL', definition: 'การเรียนรู้ด้วยตนเอง (Self-Directed Learning)', question: 'ตัวย่อ SDL ในหลักสูตร กศน. หมายถึงข้อใด?', answer: 'การเรียนรู้ด้วยตนเอง', choices: ['การเรียนรู้ด้วยตนเอง', 'การสอบระดับชาติ', 'กิจกรรมพัฒนาคุณภาพชีวิต', 'การเทียบโอนหน่วยกิต'] },
+                { term: 'กพช.', definition: 'กิจกรรมพัฒนาคุณภาพชีวิต (ต้องครบ 200 ชั่วโมง)', question: 'นักศึกษา กศน. ต้องทำกิจกรรม กพช. ไม่น้อยกว่ากี่ชั่วโมงจึงจะจบหลักสูตร?', answer: '200 ชั่วโมง', choices: ['100 ชั่วโมง', '150 ชั่วโมง', '200 ชั่วโมง', '250 ชั่วโมง'] },
+                { term: 'N-NET', definition: 'การทดสอบทางการศึกษาระดับชาติด้านการศึกษานอกระบบโรงเรียน', question: 'การสอบระดับชาติของนักศึกษา กศน. ในภาคเรียนสุดท้ายเรียกว่าอะไร?', answer: 'N-NET', choices: ['O-NET', 'N-NET', 'V-NET', 'B-NET'] },
+                { term: 'กรต.', definition: 'การเรียนรู้ด้วยตนเองตามใบงาน/โครงงานที่ครูมอบหมาย', question: 'การเรียนรู้รูปแบบใดที่ผู้เรียนศึกษาค้นคว้าด้วยตนเองนอกเวลาพบกลุ่ม?', answer: 'กรต.', choices: ['กรต.', 'กพช.', 'ปพ.1', 'สกร.'] },
+                { term: '3 ห่วง 2 เงื่อนไข', definition: 'หลักปรัชญาของเศรษฐกิจพอเพียง (พอประมาณ มีเหตุผล มีภูมิคุ้มกัน + ความรู้ คุณธรรม)', question: 'ข้อใดคือ 2 เงื่อนไข ตามหลักปรัชญาของเศรษฐกิจพอเพียง?', answer: 'เงื่อนไขความรู้ และ เงื่อนไขคุณธรรม', choices: ['ความพอประมาณ และ มีเหตุผล', 'เงื่อนไขความรู้ และ เงื่อนไขคุณธรรม', 'ความขยัน และ ประหยัด', 'ภูมิคุ้มกัน และ ความซื่อสัตย์'] },
+                { term: 'ONIE MODEL', definition: 'กระบวนการจัดการเรียนรู้ 4 ขั้นตอนของ กศน. (O-N-I-E)', question: 'ตัวอักษร I ในกระบวนการเรียนรู้ ONIE MODEL หมายถึงขั้นตอนใด?', answer: 'การปฏิบัติและนำไปประยุกต์ใช้', choices: ['กำหนดสภาพปัญหา', 'แสวงหาข้อมูล', 'การปฏิบัติและนำไปประยุกต์ใช้', 'การประเมินผล'] }
+            ]
+        };
+
+        // Curriculum Content Bank (Card 3 Data: ครบ 3 ระดับ 5 สาระ ส่งเข้าเกม / พิมพ์ใบงาน / E-Book ได้)
+        const curriculumBankData = [
+            {
+                id: 'nfe-skill-1',
+                level: 'ม.ต้น / ม.ปลาย',
+                area: '1. สาระทักษะการเรียนรู้',
+                code: 'ทร21001 / ทร31001',
+                title: 'ทักษะการเรียนรู้และกระบวนการคิดเป็น',
+                ebookUrl: 'https://www.google.com/search?q=หนังสือเรียน+กศน+ทักษะการเรียนรู้+ทร21001+pdf',
+                items: [
+                    { term: 'คิดเป็น', definition: 'กระบวนการตัดสินใจแก้ปัญหาโดยใช้ข้อมูลตนเอง สังคม และวิชาการ', question: 'การตัดสินใจแบบ "คิดเป็น" ต้องอาศัยข้อมูลกี่ด้านประกอบกัน?', answer: '3 ด้าน (ตนเอง สังคม วิชาการ)', choices: ['2 ด้าน (ตนเอง สังคม)', '3 ด้าน (ตนเอง สังคม วิชาการ)', '4 ด้าน (เศรษฐกิจ การเมือง สังคม วัฒนธรรม)', '1 ด้าน (ข้อมูลวิชาการเท่านั้น)'] },
+                    { term: 'แหล่งเรียนรู้', definition: 'สถานที่ บุคคล ภูมิปัญญาท้องถิ่น และสื่อสารสนเทศที่ให้ความรู้', question: 'ปราชญ์ชาวบ้านด้านเกษตรอินทรีย์ในตำบลขามทะเลสอ จัดเป็นแหล่งเรียนรู้ประเภทใด?', answer: 'แหล่งเรียนรู้ประเภทบุคคล', choices: ['แหล่งเรียนรู้ประเภทบุคคล', 'แหล่งเรียนรู้ประเภทสื่อสิ่งพิมพ์', 'แหล่งเรียนรู้ประเภทเทคโนโลยี', 'แหล่งเรียนรู้ประเภทธรรมชาติ'] },
+                    { term: 'ผังความคิด', definition: 'Mind Mapping เครื่องมือสรุปใจความสำคัญเชื่อมโยงเป็นภาพ', question: 'เครื่องมือใดเหมาะสำหรับสรุปบทเรียนด้วยการเชื่อมโยงคำสำคัญจากจุดศูนย์กลาง?', answer: 'Mind Mapping (ผังความคิด)', choices: ['Mind Mapping (ผังความคิด)', 'ตารางแจกแจงความถี่', 'แบบสอบถามปลายปิด', 'ใบลงเวลาพบกลุ่ม'] },
+                    { term: 'การวิจัยอย่างง่าย', definition: 'กระบวนการหาคำตอบเพื่อแก้ปัญหาในอาชีพหรือชุมชนอย่างเป็นระบบ', question: 'ขั้นตอนแรกของการทำวิจัยอย่างง่ายเพื่อพัฒนาอาชีพคือข้อใด?', answer: 'กำหนดปัญหาหรือเรื่องที่ต้องการศึกษา', choices: ['สรุปและอภิปรายผล', 'กำหนดปัญหาหรือเรื่องที่ต้องการศึกษา', 'เขียนบรรณานุกรม', 'สร้างตารางวิเคราะห์ข้อมูล'] }
+                ]
+            },
+            {
+                id: 'nfe-basic-sci',
+                level: 'มัธยมศึกษาตอนต้น',
+                area: '2. สาระความรู้พื้นฐาน',
+                code: 'พว21001',
+                title: 'วิทยาศาสตร์ในชีวิตประจำวันและสิ่งแวดล้อม',
+                ebookUrl: 'https://www.google.com/search?q=หนังสือเรียน+กศน+วิทยาศาสตร์+พว21001+pdf',
+                items: [
+                    { term: 'สมมติฐาน', definition: 'การคาดคะเนคำตอบของปัญหาล่วงหน้าอย่างมีเหตุผล', question: 'การคาดคะเนคำตอบล่วงหน้าก่อนทำการทดลองวิทยาศาสตร์เรียกว่าอะไร?', answer: 'การตั้งสมมติฐาน', choices: ['การสังเกต', 'การตั้งสมมติฐาน', 'การสรุปผล', 'การทดลอง'] },
+                    { term: 'ปุ๋ยพืชสด', definition: 'พืชตระกูลถั่วที่ไถกลบลงดินเพื่อเพิ่มธาตุไนโตรเจนและอินทรียวัตถุ', question: 'การปลูกปอเทืองแล้วไถกลบในนาข้าว อ.ขามทะเลสอ ช่วยเพิ่มธาตุอาหารใดในดิน?', answer: 'ไนโตรเจน (N)', choices: ['ไนโตรเจน (N)', 'แคลเซียม (Ca)', 'เหล็ก (Fe)', 'โซเดียม (Na)'] },
+                    { term: 'การสังเคราะห์ด้วยแสง', definition: 'กระบวนการสร้างอาหารของพืชโดยใช้แสงแดด คลอโรฟิลล์ น้ำ และ CO2', question: 'แก๊สชนิดใดที่พืชปล่อยออกมาในกระบวนการสังเคราะห์ด้วยแสงเวลากลางวัน?', answer: 'แก๊สออกซิเจน (O2)', choices: ['แก๊สออกซิเจน (O2)', 'แก๊สคาร์บอนไดออกไซด์', 'แก๊สมีเทน', 'แก๊สไนโตรเจน'] },
+                    { term: 'พลังงานหมุนเวียน', definition: 'พลังงานที่ใช้แล้วไม่หมดไป เช่น พลังงานแสงอาทิตย์ พลังงานลม', question: 'ข้อใดเป็นพลังงานสะอาดที่นำมาผลิตไฟฟ้าในครัวเรือนได้โดยไม่ก่อมลพิษ?', answer: 'พลังงานแสงอาทิตย์ (โซลาร์เซลล์)', choices: ['ถ่านหินลิกไนต์', 'น้ำมันดีเซล', 'พลังงานแสงอาทิตย์ (โซลาร์เซลล์)', 'แก๊สธรรมชาติ'] }
+                ]
+            },
+            {
+                id: 'nfe-career',
+                level: 'มัธยมศึกษาตอนปลาย',
+                area: '3. สาระการประกอบอาชีพ',
+                code: 'อช31001 / อช31002',
+                title: 'ช่องทางและทักษะการขยายอาชีพชุมชน',
+                ebookUrl: 'https://www.google.com/search?q=หนังสือเรียน+กศน+ช่องทางการขยายอาชีพ+อช31001+pdf',
+                items: [
+                    { term: 'SWOT', definition: 'การวิเคราะห์จุดแข็ง จุดอ่อน โอกาส และอุปสรรคของธุรกิจ', question: 'ตัวอักษร S และ W ในการวิเคราะห์ SWOT หมายถึงปัจจัยด้านใด?', answer: 'จุดแข็ง และ จุดอ่อน (ปัจจัยภายใน)', choices: ['จุดแข็ง และ จุดอ่อน (ปัจจัยภายใน)', 'โอกาส และ อุปสรรค (ปัจจัยภายนอก)', 'ต้นทุน และ กำไร', 'สินค้า และ ตลาด'] },
+                    { term: '4Ps การตลาด', definition: 'ผลิตภัณฑ์ (Product), ราคา (Price), ช่องทาง (Place), ส่งเสริมการขาย (Promotion)', question: 'การไลฟ์สดขายสินค้า OTOP ตำบลขามทะเลสอ ตรงกับส่วนประสมการตลาดข้อใด?', answer: 'Place และ Promotion', choices: ['Product', 'Price', 'Place และ Promotion', 'Production'] },
+                    { term: 'จุดคุ้มทุน', definition: 'จุดที่รายรับรวมเท่ากับต้นทุนรวม (ยังไม่กำไรและไม่ขาดทุน)', question: 'หากต้นทุนทำขนม 500 บาท ขายได้เงิน 500 บาท ภาวะนี้เรียกว่าอะไร?', answer: 'จุดคุ้มทุน (Break-Even Point)', choices: ['กำไรสุทธิ', 'จุดคุ้มทุน (Break-Even Point)', 'ขาดทุนสะสม', 'เงินปันผล'] },
+                    { term: 'บัญชีรายรับ-รายจ่าย', definition: 'การจดบันทึกเงินเข้าและเงินออกเพื่อควบคุมต้นทุนและวางแผนการเงิน', question: 'ประโยชน์สำคัญที่สุดของการทำบัญชีครัวเรือนและบัญชีอาชีพคือข้อใด?', answer: 'ทราบต้นทุน กำไร และลดรายจ่ายที่ไม่จำเป็น', choices: ['ใช้กู้เงินธนาคารได้ทันที', 'ทราบต้นทุน กำไร และลดรายจ่ายที่ไม่จำเป็น', 'ไม่ต้องเสียภาษี', 'เพิ่มราคาสินค้าได้สูงขึ้น'] }
+                ]
+            },
+            {
+                id: 'nfe-life',
+                level: 'ประถม / ม.ต้น / ม.ปลาย',
+                area: '4. สาระทักษะการดำเนินชีวิต',
+                code: 'ทช11001 / ทช21001 / ทช31001',
+                title: 'เศรษฐกิจพอเพียงและสุขภาวะชุมชน',
+                ebookUrl: 'https://www.google.com/search?q=หนังสือเรียน+กศน+เศรษฐกิจพอเพียง+ทช21001+pdf',
+                items: [
+                    { term: 'โคก หนอง นา', definition: 'การจัดการพื้นที่เกษตรผสมผสานตามแนวพระราชดำริ (ขุดหนอง ทำโคก ปลูกป่า 3 อย่าง)', question: 'หลักการ "ป่า 3 อย่าง ประโยชน์ 4 อย่าง" ประโยชน์อย่างที่ 4 คือข้อใด?', answer: 'การอนุรักษ์ดินและต้นน้ำลำธาร', choices: ['ใช้สอย', 'กินได้', 'เศรษฐกิจ', 'การอนุรักษ์ดินและต้นน้ำลำธาร'] },
+                    { term: 'พอประมาณ', definition: 'ความพอดีที่ไม่น้อยเกินไปและไม่มากเกินไปโดยไม่เบียดเบียนตนเองและผู้อื่น', question: 'การลงทุนทำอาชีพตามกำลังทุนที่มีโดยไม่กู้หนี้นอกระบบ ตรงกับห่วงใด?', answer: 'ความพอประมาณ', choices: ['ความพอประมาณ', 'ความมีเหตุผล', 'การมีภูมิคุ้มกัน', 'เงื่อนไขความรู้'] },
+                    { term: 'สมุนไพรพื้นบ้าน', definition: 'พืชสมุนไพรใกล้ตัว เช่น ฟ้าทะลายโจร ขมิ้นชัน ขิง ตะไคร้', question: 'สมุนไพรชนิดใดมีสรรพคุณเด่นในการบรรเทาอาการไข้ หวัด เจ็บคอ?', answer: 'ฟ้าทะลายโจร', choices: ['ฟ้าทะลายโจร', 'ว่านหางจระเข้', 'บัวบก', 'กระเจี๊ยบแดง'] },
+                    { term: 'BMI', definition: 'ดัชนีมวลกาย คำนวณจาก น้ำหนัก (กก.) หารด้วย ส่วนสูง (เมตร) ยกกำลังสอง', question: 'ค่าดัชนีมวลกาย (BMI) ของคนเอเชียที่อยู่ในเกณฑ์สมส่วนปกติคือช่วงใด?', answer: '18.5 - 22.9', choices: ['ต่ำกว่า 18.5', '18.5 - 22.9', '25.0 - 29.9', 'มากกว่า 30.0'] }
+                ]
+            },
+            {
+                id: 'nfe-social',
+                level: 'มัธยมศึกษาตอนต้น / ปลาย',
+                area: '5. สาระการพัฒนาสังคม',
+                code: 'สค21001 / สค31001',
+                title: 'สังคมศึกษา ประวัติศาสตร์ชาติไทย และหน้าที่พลเมือง',
+                ebookUrl: 'https://www.google.com/search?q=หนังสือเรียน+กศน+สังคมศึกษา+สค21001+pdf',
+                items: [
+                    { term: 'ประชาธิปไตย', definition: 'การปกครองที่อำนาจอธิปไตยเป็นของปวงชนชาวไทย', question: 'ผู้มีสิทธิเลือกตั้งตามรัฐธรรมนูญไทยต้องมีอายุไม่ต่ำกว่ากี่ปีบริบูรณ์?', answer: '18 ปีบริบูรณ์', choices: ['15 ปีบริบูรณ์', '18 ปีบริบูรณ์', '20 ปีบริบูรณ์', '25 ปีบริบูรณ์'] },
+                    { term: 'ท้าวสุรนารี', definition: 'วีรสตรีสำคัญของจังหวัดนครราชสีมา (ย่าโม)', question: 'อนุสาวรีย์ท้าวสุรนารี (ย่าโม) ตั้งอยู่ที่จังหวัดใด?', answer: 'จังหวัดนครราชสีมา', choices: ['จังหวัดนครราชสีมา', 'จังหวัดชัยภูมิ', 'จังหวัดบุรีรัมย์', 'จังหวัดขอนแก่น'] },
+                    { term: 'อาเซียน (ASEAN)', definition: 'สมาคมประชาชาติแห่งเอเชียตะวันออกเฉียงใต้ ก่อตั้งเมื่อ 8 สิงหาคม 2510', question: 'คำขวัญของประชาคมอาเซียน (ASEAN Motto) คือข้อใด?', answer: 'หนึ่งวิสัยทัศน์ หนึ่งเอกลักษณ์ หนึ่งประชาคม', choices: ['หนึ่งวิสัยทัศน์ หนึ่งเอกลักษณ์ หนึ่งประชาคม', 'รวมพลังสร้างชาติ', 'เศรษฐกิจก้าวไกล อาเซียนมั่นคง', 'สันติภาพและเสรีภาพ'] },
+                    { term: 'ประชาคมตำบล', definition: 'กระบวนการให้ประชาชนในหมู่บ้าน/ตำบลร่วมคิด ร่วมทำ ร่วมตัดสินใจพัฒนาท้องถิ่น', question: 'เวทีประชาคมหมู่บ้านในตำบลขามทะเลสอ มีความสำคัญอย่างไร?', answer: 'เปิดโอกาสให้ประชาชนมีส่วนร่วมแก้ไขปัญหาของชุมชน', choices: ['เป็นคำสั่งจากส่วนกลางเท่านั้น', 'เปิดโอกาสให้ประชาชนมีส่วนร่วมแก้ไขปัญหาของชุมชน', 'เพื่อเก็บภาษีท้องถิ่น', 'เพื่อเลือกผู้ใหญ่บ้านใหม่ทุกปี'] }
+                ]
+            }
+        ];
+
+        // Standards & Indicators Data (Card 2 Data)
+        const standardsData = [
+            {
+                level: 'ประถมศึกษา (48 หน่วยกิต)',
+                areas: [
+                    { area: 'สาระทักษะการเรียนรู้ (ทร11001)', standard: 'มาตรฐานที่ 1.1 - 1.5: รู้จักวิธีการเรียนรู้ด้วยตนเอง ใช้แหล่งเรียนรู้ จัดการความรู้ คิดเป็น และวิจัยอย่างง่าย', indicator: 'อธิบายความหมายของแหล่งเรียนรู้ในชุมชน และเขียนแผนผังความคิดสรุปบทเรียนได้', guidance: 'ให้ผู้เรียนสำรวจแหล่งเรียนรู้ในตำบลขามทะเลสอ แล้วนำเสนอหน้าชั้นพบกลุ่ม' },
+                    { area: 'สาระความรู้พื้นฐาน (พท/พต/พค/พว)', standard: 'มาตรฐานที่ 2.1 - 2.3: มีทักษะการสื่อสารภาษาไทย-อังกฤษ คิดคำนวณพื้นฐาน และกระบวนการทางวิทยาศาสตร์', indicator: 'อ่านจับใจความเขียนสื่อสารได้ บวกลบคูณหารในชีวิตประจำวัน และสังเกตสิ่งแวดล้อมรอบตัวได้', guidance: 'ฝึกอ่านฉลากสินค้า คำนวณรายรับรายจ่ายครัวเรือน และทดลองวิทยาศาสตร์ใกล้ตัว' },
+                    { area: 'สาระการประกอบอาชีพ (อช11001)', standard: 'มาตรฐานที่ 3.1 - 3.4: รู้จักช่องทางการเข้าสู่อาชีพและทักษะการทำงานสุจริต', indicator: 'สำรวจอาชีพในชุมชนและระบุทักษะที่จำเป็นในการประกอบอาชีพได้', guidance: 'เชิญภูมิปัญญาท้องถิ่นมาสาธิตอาชีพเสริมในวันพบกลุ่ม' },
+                    { area: 'สาระทักษะการดำเนินชีวิต (ทช11001-2)', standard: 'มาตรฐานที่ 4.1 - 4.3: น้อมนำเศรษฐกิจพอเพียงมาใช้ ดูแลสุขภาพกายใจ และอนุรักษ์ศิลปวัฒนธรรม', indicator: 'ปฏิบัติตนตามหลักความพอประมาณ มีเหตุผล และดูแลสุขอนามัยส่วนบุคคลได้', guidance: 'ทำสมุดบันทึกความดีและบันทึกการออมเงินตามหลักเศรษฐกิจพอเพียง' },
+                    { area: 'สาระการพัฒนาสังคม (สค11001-2)', standard: 'มาตรฐานที่ 5.1 - 5.4: เข้าใจภูมิศาสตร์ ประวัติศาสตร์ เศรษฐศาสตร์ และหน้าที่พลเมือง', indicator: 'ปฏิบัติตนเป็นพลเมืองดีตามระบอบประชาธิปไตยและร่วมกิจกรรมชุมชนได้', guidance: 'จัดกิจกรรมจิตอาสาพัฒนาศาสนสถานหรือสถานที่สาธารณะในตำบล (เก็บชั่วโมง กพช.)' }
+                ]
+            },
+            {
+                level: 'มัธยมศึกษาตอนต้น (56 หน่วยกิต)',
+                areas: [
+                    { area: 'สาระทักษะการเรียนรู้ (ทร21001)', standard: 'มาตรฐานที่ 1.1 - 1.5: แสวงหาความรู้ด้วยตนเองอย่างเป็นระบบ ใช้เทคโนโลยีสารสนเทศ และทำโครงงานวิจัยอย่างง่าย', indicator: 'วิเคราะห์ข้อมูล 3 ด้านตามหลักคิดเป็น และเขียนเค้าโครงวิจัยอย่างง่าย 5 บทได้', guidance: 'แบ่งกลุ่มย่อยฝึกวิเคราะห์ปัญหาชุมชนและออกแบบโครงงานขนาดเล็ก' },
+                    { area: 'สาระความรู้พื้นฐาน (พท/พต/พค/พว)', standard: 'มาตรฐานที่ 2.1 - 2.3: สื่อสารภาษาอังกฤษในชีวิตประจำวัน แก้โจทย์คณิตศาสตร์ และประยุกต์ใช้วิทยาศาสตร์', indicator: 'สนทนาภาษาอังกฤษเบื้องต้น คำนวณร้อยละ/พื้นที่ และอธิบายระบบนิเวศและพลังงานได้', guidance: 'ใช้เกมจับคู่คำศัพท์และใบงานแก้โจทย์ปัญหาจากสถานการณ์จริงในท้องถิ่น' },
+                    { area: 'สาระการประกอบอาชีพ (อช21001-2)', standard: 'มาตรฐานที่ 3.1 - 3.4: วิเคราะห์ความเป็นไปได้และพัฒนาทักษะอาชีพให้สอดคล้องกับศักยภาพชุมชน', indicator: 'วิเคราะห์จุดแข็ง-จุดอ่อน (SWOT) และจัดทำบัญชีรายรับ-รายจ่ายอาชีพได้', guidance: 'ฝึกเขียนแผนพัฒนาอาชีพ 1 อาชีพที่สนใจในอำเภอขามทะเลสอ' },
+                    { area: 'สาระทักษะการดำเนินชีวิต (ทช21001-2)', standard: 'มาตรฐานที่ 4.1 - 4.3: วางแผนชีวิตตามหลักเศรษฐกิจพอเพียง ป้องกันโรคและสารเสพติด', indicator: 'ประยุกต์ใช้หลัก 3 ห่วง 2 เงื่อนไขในครอบครัว และวิเคราะห์ภัยจากสารเสพติดได้', guidance: 'ทำผังความคิดวิเคราะห์พฤติกรรมเสี่ยงและแนวทางสร้างภูมิคุ้มกันในครอบครัว' },
+                    { area: 'สาระการพัฒนาสังคม (สค21001-2)', standard: 'มาตรฐานที่ 5.1 - 5.4: วิเคราะห์เหตุการณ์ประวัติศาสตร์ชาติไทย ภูมิศาสตร์ประเทศไทย และกฎหมายใกล้ตัว', indicator: 'อธิบายบทบาทหน้าที่พลเมืองตามรัฐธรรมนูญและประวัติศาสตร์ท้องถิ่นนครราชสีมาได้', guidance: 'อภิปรายกลุ่มเรื่องกฎหมายทะเบียนราษฎรและสิทธิหน้าที่ของประชาชน' }
+                ]
+            },
+            {
+                level: 'มัธยมศึกษาตอนปลาย (76 หน่วยกิต)',
+                areas: [
+                    { area: 'สาระทักษะการเรียนรู้ (ทร31001)', standard: 'มาตรฐานที่ 1.1 - 1.5: บูรณาการองค์ความรู้ สร้างนวัตกรรมชุมชน และทำวิจัยเพื่อพัฒนาอาชีพ/สังคม', indicator: 'ดำเนินการวิจัยอย่างง่ายเพื่อแก้ปัญหาในชุมชนและเผยแพร่องค์ความรู้ได้', guidance: 'จัดเวทีแลกเปลี่ยนเรียนรู้ (KM) นำเสนอผลการศึกษาค้นคว้าของนักศึกษา' },
+                    { area: 'สาระความรู้พื้นฐาน (พท/พต/พค/พว)', standard: 'มาตรฐานที่ 2.1 - 2.3: วิเคราะห์วรรณกรรม ใช้ภาษาอังกฤษเพื่ออาชีพ สถิติเบื้องต้น และเทคโนโลยีชีวภาพ', indicator: 'วิเคราะห์ข้อมูลทางสถิติ อ่านบทความภาษาอังกฤษ และอธิบายเทคโนโลยีการเกษตรสมัยใหม่ได้', guidance: 'ฝึกวิเคราะห์กราฟสถิติชุมชนและทดลองโครงงานวิทยาศาสตร์ประยุกต์' },
+                    { area: 'สาระการประกอบอาชีพ (อช31001-2)', standard: 'มาตรฐานที่ 3.1 - 3.4: ขยายอาชีพสู่ตลาดออนไลน์ บริหารจัดการความเสี่ยง และสร้างเครือข่ายวิสาหกิจ', indicator: 'เขียนแผนธุรกิจขยายอาชีพ คำนวณจุดคุ้มทุน และใช้สื่อดิจิทัลส่งเสริมการตลาดได้', guidance: 'ฝึกออกแบบสื่อประชาสัมพันธ์สินค้าชุมชนและการคิดต้นทุนกำไร' },
+                    { area: 'สาระทักษะการดำเนินชีวิต (ทช31001-2)', standard: 'มาตรฐานที่ 4.1 - 4.3: เป็นผู้นำการขับเคลื่อนเศรษฐกิจพอเพียงในชุมชนและจัดการสิ่งแวดล้อมอย่างยั่งยืน', indicator: 'ออกแบบโครงการพัฒนาคุณภาพชีวิต (กพช.) ตามหลักปรัชญาของเศรษฐกิจพอเพียงได้', guidance: 'นักศึกษาร่วมกันเขียนโครงการ กพช. เพื่อแก้ปัญหาขยะหรือสิ่งแวดล้อมในตำบล' },
+                    { area: 'สาระการพัฒนาสังคม (สค31001-2)', standard: 'มาตรฐานที่ 5.1 - 5.4: รู้เท่าทันสถานการณ์โลก ประชาคมอาเซียน การเมืองการปกครอง และสิทธิมนุษยชน', indicator: 'วิเคราะห์ผลกระทบของประชาคมอาเซียนต่อเศรษฐกิจและสังคมไทยได้อย่างมีเหตุผล', guidance: 'จัดโต้วาทีหรือเสวนากลุ่มย่อยในหัวข้อสถานการณ์ปัจจุบันและบทบาทเยาวชน/ประชาชน' }
+                ]
+            }
+        ];
+
+        // 18 Tools Directory for the Main Grid
+        const allToolsList = [
+            { id: 'gameCreator', cat: 'teach', title: 'สร้างเกมจากเนื้อหาครู', sub: 'ส่งเข้าเล่นได้ 4 เกมทันที', icon: 'fa-wand-magic-sparkles', color: 'bg-orange-500', badge: 'แนะนำ', action: () => openTool('gameCreator') },
+            { id: 'standards', cat: 'prep', title: 'แนวทางการสอนและตัวชี้วัด', sub: 'ครบ 5 สาระ 3 ระดับชั้น', icon: 'fa-compass', color: 'bg-emerald-600', badge: 'หลักสูตร', action: () => openTool('standards') },
+            { id: 'curriculumBank', cat: 'prep', title: 'คลังเนื้อหา กศน. 2551', sub: 'ส่งเข้าเกม / พิมพ์ใบงาน', icon: 'fa-book-bookmark', color: 'bg-blue-600', badge: 'เด่น', action: () => openTool('curriculumBank') },
+            { id: 'lessonPlan', cat: 'prep', title: 'เขียนแผนการจัดการเรียนรู้', sub: 'รูปแบบ ONIE MODEL กรต.', icon: 'fa-file-signature', color: 'bg-teal-600', action: () => openTool('lessonPlan') },
+            { id: 'gameMatching', cat: 'teach', title: 'เกมจับคู่เปิดการ์ด', sub: 'จับคู่คำศัพท์-ความหมาย', icon: 'fa-clone', color: 'bg-purple-600', action: () => launchGame('matching') },
+            { id: 'gameBoard', cat: 'teach', title: 'เกมกระดานคำถามชิงแต้ม', sub: 'เลือกแผ่นป้ายตอบคำถาม', icon: 'fa-table-cells', color: 'bg-indigo-600', action: () => launchGame('board') },
+            { id: 'gameTug', cat: 'teach', title: 'เกมดึงเชือกตอบเร็ว', sub: 'แข่งขัน 2 ทีมในห้องพบกลุ่ม', icon: 'fa-people-pulling', color: 'bg-rose-600', action: () => launchGame('tugofwar') },
+            { id: 'gameBalloon', cat: 'teach', title: 'เกมทายคำลูกโป่งไม่แตก', sub: 'ทายตัวอักษรจากคำใบ้', icon: 'fa-wind', color: 'bg-sky-500', action: () => launchGame('balloon') },
+            { id: 'randomizer', cat: 'teach', title: 'ศูนย์รวมการสุ่ม & แบ่งกลุ่ม', sub: 'สุ่มชื่อนักศึกษา / สุ่มเลขที่', icon: 'fa-shuffle', color: 'bg-amber-500', action: () => openTool('randomizer') },
+            { id: 'timer', cat: 'teach', title: 'จับเวลาสอน / ทำกิจกรรม', sub: 'นับถอยหลังพร้อมเสียงเตือน', icon: 'fa-stopwatch', color: 'bg-pink-600', action: () => openTool('timer') },
+            { id: 'flashcards', cat: 'teach', title: 'บัตรคำศัพท์ (Flashcards)', sub: 'พลิกดูคำตอบ & สั่งพิมพ์', icon: 'fa-id-card', color: 'bg-cyan-600', action: () => openTool('flashcards') },
+            { id: 'ebookDirect', cat: 'prep', title: 'หนังสือเรียน กศน. E-Book', sub: 'ดาวน์โหลด PDF ครบทุกวิชา', icon: 'fa-book-open', color: 'bg-rose-500', action: () => openTool('curriculumBank') },
+            { id: 'nnetQuiz', cat: 'eval', title: 'คลังข้อสอบเก่า & N-NET', sub: 'ฝึกทำข้อสอบพร้อมเฉลย', icon: 'fa-file-circle-question', color: 'bg-red-600', action: () => openTool('nnetQuiz') },
+            { id: 'creditCalc', cat: 'eval', title: 'คำนวณหน่วยกิตและ กพช.', sub: 'เช็กเกณฑ์จบ 48/56/76 นก.', icon: 'fa-calculator', color: 'bg-emerald-500', action: () => openTool('creditCalc') },
+            { id: 'answerSheet', cat: 'eval', title: 'สร้างกระดาษคำตอบ (ฝน)', sub: 'เลือก 20 / 40 / 60 ข้อ พิมพ์ได้', icon: 'fa-list-check', color: 'bg-violet-600', action: () => openTool('answerSheet') },
+            { id: 'certificate', cat: 'admin', title: 'ทำเกียรติบัตรออนไลน์', sub: 'กรอกชื่อนักศึกษาสั่งพิมพ์ทันที', icon: 'fa-award', color: 'bg-amber-600', action: () => openTool('certificate') },
+            { id: 'nameTags', cat: 'admin', title: 'ป้ายชื่อ / ป้ายตั้งโต๊ะ', sub: 'สร้างป้ายชื่อจากรายชื่อกลุ่ม', icon: 'fa-id-badge', color: 'bg-blue-500', action: () => openTool('nameTags') },
+            { id: 'customLinks', cat: 'admin', title: 'ลิงก์งานตำบลขามทะเลสอ', sub: 'เก็บลิงก์ Drive / เช็กชื่อตำบล', icon: 'fa-folder-plus', color: 'bg-slate-700', action: () => openTool('customLinks') }
+        ];
+
+        // Default Student Roster for ศกร.ระดับตำบลขามทะเลสอ
+        let studentsList = [
+            'นายสมชาย ใจดี', 'นางสาวสมหญิง รักเรียน', 'นายกิตติพงษ์ ขามทะเลสอ', 'นางสาววิภาดา สุขสันต์', 'นายณัฐพล มั่นคง',
+            'นางสาวพรทิพย์ ศรีโคราช', 'นายอนุชา วัฒนา', 'นางสาวกัญญารัตน์ พงษ์ไพร', 'นายธนากร เจริญสุข', 'นางสาวศิริพร แสงทอง',
+            'นายวรวุฒิ บุญมี', 'นางสาวนภาพร ชัยภูมิ', 'นายพิชัย รุ่งเรือง', 'นางสาวสุภาพร วงศ์ษา', 'นายเอกชัย สินทรัพย์',
+            'นางสาวอรุณี ดวงดี', 'นายธีรพงษ์ แก้วมณี', 'นางสาวชนิดา ทองคำ', 'นายประเสริฐ ศรีสุวรรณ', 'นางสาวรัตนาภรณ์ ใจกล้า',
+            'นายสุรศักดิ์ พลเยี่ยม', 'นางสาวพิมพ์ชนก นาดี', 'นายเกียรติศักดิ์ ภูมิพัฒน์', 'นางสาวปิยะธิดา สว่างจิต', 'นายมงคลชัย ไทยแท้'
+        ];
+
+        let customLinks = [];
+        let usageStats = { gamesPlayed: 12, plansCreated: 8, worksheetsPrinted: 15 };
+        let timerInterval = null;
+
+        // =========================================================================
+        // 2. INITIALIZATION & THEME / STORAGE HELPERS
+        // =========================================================================
+        window.onload = function() {
+            loadSavedData();
+            renderToolsGrid(allToolsList);
+            updateHeroDeckDisplay();
+            
+            // Ctrl + K Shortcut for Search
+            document.addEventListener('keydown', (e) => {
+                if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+                    e.preventDefault();
+                    const searchInput = document.getElementById('global-search');
+                    if (searchInput) searchInput.focus();
+                }
+            });
+        };
+
+        function loadSavedData() {
+            try {
+                const savedStudents = localStorage.getItem('khamthaleso_students');
+                if (savedStudents) studentsList = JSON.parse(savedStudents);
+
+                const savedLinks = localStorage.getItem('khamthaleso_links');
+                if (savedLinks) customLinks = JSON.parse(savedLinks);
+
+                const savedDeck = localStorage.getItem('khamthaleso_active_deck');
+                if (savedDeck) activeGameDeck = JSON.parse(savedDeck);
+
+                const savedStats = localStorage.getItem('khamthaleso_stats');
+                if (savedStats) usageStats = JSON.parse(savedStats);
+
+                if (localStorage.getItem('khamthaleso_dark') === 'true') {
+                    document.documentElement.classList.add('dark');
+                    document.getElementById('theme-icon').className = 'fa-solid fa-sun';
+                }
+            } catch (e) { console.error(e); }
+
+            document.getElementById('header-student-count').textContent = studentsList.length;
+            document.getElementById('card-custom-link-count').textContent = customLinks.length;
+        }
+
+        function updateHeroDeckDisplay() {
+            const el = document.getElementById('hero-active-deck-name');
+            if (el) el.textContent = activeGameDeck.title;
+        }
+
+        function saveActiveDeck(deck) {
+            activeGameDeck = deck;
+            localStorage.setItem('khamthaleso_active_deck', JSON.stringify(deck));
+            updateHeroDeckDisplay();
+        }
+
+        function incrementStat(key) {
+            usageStats[key] = (usageStats[key] || 0) + 1;
+            localStorage.setItem('khamthaleso_stats', JSON.stringify(usageStats));
+        }
+
+        function showToast(msg, type = 'success') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            const colors = type === 'success' ? 'bg-slate-900 border-emerald-500' : 'bg-rose-600 border-white';
+            toast.className = `${colors} text-white px-4 py-3 rounded-2xl shadow-xl border-l-4 flex items-center gap-2.5 text-xs sm:text-sm font-medium pointer-events-auto transition-all duration-300`;
+            toast.innerHTML = `<i class="fa-solid ${type === 'success' ? 'fa-circle-check text-emerald-400' : 'fa-circle-exclamation'}"></i><span>${msg}</span>`;
+            container.appendChild(toast);
+            setTimeout(() => { toast.style.opacity = '0'; setTimeout(() => toast.remove(), 300); }, 3000);
+        }
+
+        function toggleDarkMode() {
+            const html = document.documentElement;
+            const isDark = html.classList.toggle('dark');
+            localStorage.setItem('khamthaleso_dark', isDark);
+            document.getElementById('theme-icon').className = isDark ? 'fa-solid fa-sun' : 'fa-solid fa-moon';
+        }
+
+        function toggleMobileSidebar() {
+            const sb = document.getElementById('left-sidebar');
+            const bd = document.getElementById('sidebar-backdrop');
+            sb.classList.toggle('-translate-x-full');
+            bd.classList.toggle('hidden');
+        }
+
+        function toggleSidebarGroup(id) {
+            const grp = document.getElementById(id);
+            const icon = document.getElementById('icon-' + id);
+            grp.classList.toggle('hidden');
+            icon.classList.toggle('-rotate-90');
+        }
+
+        // =========================================================================
+        // 3. DASHBOARD FILTERING & SEARCH
+        // =========================================================================
+        function resetToDashboard() {
+            closeWorkspaceModal();
+            filterCategory('all');
+            const sb = document.getElementById('left-sidebar');
+            if (!sb.classList.contains('-translate-x-full') && window.innerWidth < 1024) {
+                toggleMobileSidebar();
+            }
+        }
+
+        function filterCategory(cat) {
+            document.querySelectorAll('.filter-pill').forEach(btn => {
+                if (btn.dataset.filter === cat) {
+                    btn.className = 'filter-pill active px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-900 dark:bg-blue-600 text-white shadow-sm whitespace-nowrap transition';
+                } else {
+                    btn.className = 'filter-pill px-4 py-2 rounded-xl text-xs sm:text-sm font-medium bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:bg-slate-100 whitespace-nowrap transition';
+                }
+            });
+
+            const filtered = cat === 'all' ? allToolsList : allToolsList.filter(t => t.cat === cat);
+            renderToolsGrid(filtered);
+        }
+
+        function handleSearch(q) {
+            const query = q.toLowerCase().trim();
+            if (!query) {
+                renderToolsGrid(allToolsList);
+                return;
+            }
+            const filtered = allToolsList.filter(t => 
+                t.title.toLowerCase().includes(query) || 
+                t.sub.toLowerCase().includes(query)
+            );
+            renderToolsGrid(filtered);
+        }
+
+        function renderToolsGrid(list) {
+            const grid = document.getElementById('tools-grid');
+            document.getElementById('tools-counter').textContent = `แสดง ${list.length} รายการ`;
+
+            if (list.length === 0) {
+                grid.innerHTML = `<div class="col-span-full text-center py-12 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 text-slate-500 text-sm">ไม่พบเครื่องมือที่ค้นหา ลองใช้คำค้นหาอื่น</div>`;
+                return;
+            }
+
+            grid.innerHTML = list.map(tool => `
+                <div onclick="triggerToolById('${tool.id}')" class="cursor-pointer bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 flex flex-col items-center text-center card-lift relative group">
+                    ${tool.badge ? `<span class="absolute top-2.5 right-2.5 text-[10px] font-bold px-2 py-0.5 rounded-full bg-orange-100 text-orange-700">${tool.badge}</span>` : ''}
+                    <div class="w-12 h-12 rounded-2xl ${tool.color} text-white flex items-center justify-center text-xl shadow-sm mb-3 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid ${tool.icon}"></i>
+                    </div>
+                    <h4 class="font-bold text-slate-800 dark:text-white text-xs sm:text-sm leading-snug mb-1">${tool.title}</h4>
+                    <p class="text-[11px] text-slate-500 dark:text-slate-400 line-clamp-2 font-body">${tool.sub}</p>
+                </div>
+            `).join('');
+        }
+
+        function triggerToolById(id) {
+            const found = allToolsList.find(t => t.id === id);
+            if (found && found.action) found.action();
+        }
+
+        // =========================================================================
+        // 4. MODAL CONTROLLER
+        // =========================================================================
+        function openWorkspaceModal(title, subtitle, iconClass, iconBg, htmlContent) {
+            const modal = document.getElementById('workspace-modal');
+            document.getElementById('modal-header-title').textContent = title;
+            document.getElementById('modal-header-sub').textContent = subtitle;
+            const iconBox = document.getElementById('modal-header-icon');
+            iconBox.className = `w-10 h-10 rounded-xl ${iconBg} flex items-center justify-center text-lg shrink-0`;
+            iconBox.innerHTML = `<i class="fa-solid ${iconClass}"></i>`;
+            document.getElementById('modal-workspace-body').innerHTML = htmlContent;
+            modal.classList.remove('hidden');
+
+            // Close mobile sidebar if open
+            const sb = document.getElementById('left-sidebar');
+            if (!sb.classList.contains('-translate-x-full') && window.innerWidth < 1024) {
+                toggleMobileSidebar();
+            }
+        }
+
+        function closeWorkspaceModal() {
+            if (timerInterval) { clearInterval(timerInterval); timerInterval = null; }
+            document.getElementById('workspace-modal').classList.add('hidden');
+        }
+
+        // =========================================================================
+        // 5. HERO CARD 1: สร้างเกมจากเนื้อหาของครู (GAME CREATOR)
+        // =========================================================================
+        function openTool(toolName) {
+            if (toolName === 'gameCreator') {
+                renderGameCreatorModal();
+            } else if (toolName === 'standards') {
+                renderStandardsModal(1); // Default ม.ต้น
+            } else if (toolName === 'curriculumBank') {
+                renderCurriculumBankModal('all');
+            } else if (toolName === 'lessonPlan') {
+                renderLessonPlanModal();
+            } else if (toolName === 'randomizer') {
+                renderRandomizerModal();
+            } else if (toolName === 'timer') {
+                renderTimerModal();
+            } else if (toolName === 'flashcards') {
+                renderFlashcardsModal();
+            } else if (toolName === 'nnetQuiz') {
+                renderNnetQuizModal();
+            } else if (toolName === 'creditCalc') {
+                renderCreditCalcModal();
+            } else if (toolName === 'answerSheet') {
+                renderAnswerSheetModal();
+            } else if (toolName === 'certificate') {
+                renderCertificateModal();
+            } else if (toolName === 'nameTags') {
+                renderNameTagsModal();
+            } else if (toolName === 'customLinks') {
+                renderCustomLinksModal();
+            }
+        }
+
+        function renderGameCreatorModal() {
+            const rowsHtml = activeGameDeck.items.map((item, idx) => `
+                <div class="game-item-row grid grid-cols-1 md:grid-cols-12 gap-2 p-3 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 items-center">
+                    <div class="md:col-span-3">
+                        <label class="text-[10px] font-bold text-slate-400 block">คำศัพท์ / หัวข้อสั้น</label>
+                        <input type="text" class="gc-term w-full px-2.5 py-1.5 rounded-lg border border-slate-300 dark:border-slate-600 dark:bg-slate-900 text-xs font-semibold" value="${item.term}">
+                    </div>
+                    <div class="md:col-span-4">
+                        <label class="text-[10px] font-bold text-slate-400 block">คำถาม / ความหมาย</label>
+                        <input type="text" class="gc-question w-full px-2.5 py-1.5 rounded-lg border border-slate-300 dark:border-slate-600 dark:bg-slate-900 text-xs" value="${item.question || item.definition}">
+                    </div>
+                    <div class="md:col-span-4">
+                        <label class="text-[10px] font-bold text-slate-400 block">คำตอบที่ถูกต้อง</label>
+                        <input type="text" class="gc-answer w-full px-2.5 py-1.5 rounded-lg border border-slate-300 dark:border-slate-600 dark:bg-slate-900 text-xs text-emerald-700 dark:text-emerald-400 font-semibold" value="${item.answer || item.definition}">
+                    </div>
+                    <div class="md:col-span-1 text-right">
+                        <button onclick="this.closest('.game-item-row').remove()" class="w-8 h-8 rounded-lg bg-rose-100 hover:bg-rose-600 text-rose-600 hover:text-white text-xs transition" title="ลบข้อนี้">
+                            <i class="fa-solid fa-trash"></i>
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+
+            const html = `
+                <div class="font-sans space-y-5">
+                    <div class="bg-orange-50 dark:bg-orange-950/30 border border-orange-200 dark:border-orange-800/50 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                        <div>
+                            <h4 class="font-bold text-orange-900 dark:text-orange-300 text-sm">กำหนดชุดเนื้อหาและคำถามของครู (เล่นได้ทุกเกมทันที)</h4>
+                            <p class="text-xs text-orange-700 dark:text-orange-400">แก้ไขข้อความด้านล่าง หรือดึงจาก "คลังเนื้อหาตามหลักสูตร" แล้วกดเลือกเกมที่ต้องการเล่นได้เลย</p>
+                        </div>
+                        <button onclick="openTool('curriculumBank')" class="px-3.5 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold whitespace-nowrap">
+                            <i class="fa-solid fa-book-bookmark mr-1"></i> ดึงจากคลังหลักสูตร กศน.
+                        </button>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">ชื่อชุดเกม / หัวข้อการสอน</label>
+                            <input type="text" id="gc-deck-title" value="${activeGameDeck.title}" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 dark:border-slate-700 dark:bg-slate-800 text-sm font-semibold">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">ระดับชั้น / รหัสวิชา</label>
+                            <input type="text" id="gc-deck-level" value="${activeGameDeck.level} (${activeGameDeck.subjectCode || 'กศน. 2551'})" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 dark:border-slate-700 dark:bg-slate-800 text-sm">
+                        </div>
+                    </div>
+
+                    <div id="gc-items-container" class="space-y-2.5 max-h-64 overflow-y-auto pr-1">
+                        ${rowsHtml}
+                    </div>
+
+                    <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-200 dark:border-slate-800">
+                        <button onclick="addGameCreatorRow()" class="px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 text-slate-700 dark:text-slate-200 text-xs font-semibold">
+                            <i class="fa-solid fa-plus mr-1"></i> เพิ่มข้อคำถาม
+                        </button>
+                        <button onclick="saveGameCreatorChanges()" class="px-4 py-2 rounded-xl bg-slate-900 dark:bg-slate-700 hover:bg-slate-800 text-white text-xs font-semibold">
+                            <i class="fa-solid fa-floppy-disk mr-1"></i> บันทึกชุดเนื้อหานี้
+                        </button>
+                    </div>
+
+                    <!-- Launch into 4 Games Directly -->
+                    <div class="pt-3">
+                        <h4 class="font-bold text-slate-800 dark:text-white text-sm mb-3"><i class="fa-solid fa-play text-orange-500 mr-1.5"></i>ส่งชุดเนื้อหานี้เข้าเล่นเกมทันที (เลือก 1 ใน 4 เกม):</h4>
+                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                            <button onclick="saveAndLaunchGame('matching')" class="p-3 rounded-2xl bg-purple-600 hover:bg-purple-700 text-white text-center shadow transition">
+                                <i class="fa-solid fa-clone text-xl mb-1 block"></i>
+                                <span class="text-xs font-bold block">1. จับคู่เปิดการ์ด</span>
+                            </button>
+                            <button onclick="saveAndLaunchGame('board')" class="p-3 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white text-center shadow transition">
+                                <i class="fa-solid fa-table-cells text-xl mb-1 block"></i>
+                                <span class="text-xs font-bold block">2. กระดานชิงแต้ม</span>
+                            </button>
+                            <button onclick="saveAndLaunchGame('tugofwar')" class="p-3 rounded-2xl bg-rose-600 hover:bg-rose-700 text-white text-center shadow transition">
+                                <i class="fa-solid fa-people-pulling text-xl mb-1 block"></i>
+                                <span class="text-xs font-bold block">3. ดึงเชือกตอบเร็ว</span>
+                            </button>
+                            <button onclick="saveAndLaunchGame('balloon')" class="p-3 rounded-2xl bg-sky-600 hover:bg-sky-700 text-white text-center shadow transition">
+                                <i class="fa-solid fa-wind text-xl mb-1 block"></i>
+                                <span class="text-xs font-bold block">4. ลูกโป่งไม่แตก</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `;
+            openWorkspaceModal('สร้างเกมจากเนื้อหาของครู', 'สร้างชุดคำถามและส่งเข้าเกมในห้องเรียนได้ทันที', 'fa-wand-magic-sparkles', 'bg-orange-500', html);
+        }
+
+        function addGameCreatorRow() {
+            const container = document.getElementById('gc-items-container');
+            const div = document.createElement('div');
+            div.className = 'game-item-row grid grid-cols-1 md:grid-cols-12 gap-2 p-3 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 items-center';
+            div.innerHTML = `
+                <div class="md:col-span-3">
+                    <input type="text" placeholder="คำศัพท์/หัวข้อ" class="gc-term w-full px-2.5 py-1.5 rounded-lg border border-slate-300 dark:border-slate-600 dark:bg-slate-900 text-xs font-semibold">
+                </div>
+                <div class="md:col-span-4">
+                    <input type="text" placeholder="คำถาม / ความหมาย" class="gc-question w-full px-2.5 py-1.5 rounded-lg border border-slate-300 dark:border-slate-600 dark:bg-slate-900 text-xs">
+                </div>
+                <div class="md:col-span-4">
+                    <input type="text" placeholder="คำตอบที่ถูกต้อง" class="gc-answer w-full px-2.5 py-1.5 rounded-lg border border-slate-300 dark:border-slate-600 dark:bg-slate-900 text-xs text-emerald-700 font-semibold">
+                </div>
+                <div class="md:col-span-1 text-right">
+                    <button onclick="this.closest('.game-item-row').remove()" class="w-8 h-8 rounded-lg bg-rose-100 hover:bg-rose-600 text-rose-600 hover:text-white text-xs transition"><i class="fa-solid fa-trash"></i></button>
+                </div>
+            `;
+            container.appendChild(div);
+        }
+
+        function saveGameCreatorChanges() {
+            const title = document.getElementById('gc-deck-title').value.trim() || 'ชุดคำถามของครู';
+            const level = document.getElementById('gc-deck-level').value.trim() || 'กศน. 2551';
+            const rows = document.querySelectorAll('.game-item-row');
+            const newItems = [];
+
+            rows.forEach(row => {
+                const term = row.querySelector('.gc-term').value.trim();
+                const q = row.querySelector('.gc-question').value.trim();
+                const ans = row.querySelector('.gc-answer').value.trim();
+                if (term || q || ans) {
+                    newItems.push({
+                        term: term || ans,
+                        definition: q || ans,
+                        question: q || `ข้อใดคือความหมายของ "${term}"?`,
+                        answer: ans || term
+                    });
+                }
+            });
+
+            if (newItems.length < 2) {
+                showToast('กรุณากรอกข้อมูลอย่างน้อย 2 ข้อเพื่อสร้างเกม', 'error');
+                return false;
+            }
+
+            // Generate automatic distractors for multiple choice games
+            const allAnswers = newItems.map(i => i.answer);
+            newItems.forEach(item => {
+                const distractors = allAnswers.filter(a => a !== item.answer).sort(() => 0.5 - Math.random()).slice(0, 3);
+                while (distractors.length < 3) distractors.push('ไม่มีข้อใดถูก');
+                item.choices = [item.answer, ...distractors].sort(() => 0.5 - Math.random());
+            });
+
+            saveActiveDeck({ title, level, subjectCode: 'ชุดคำถามครู', items: newItems });
+            showToast(`บันทึกชุดเกม "${title}" (${newItems.length} ข้อ) เรียบร้อย!`);
+            return true;
+        }
+
+        function saveAndLaunchGame(gameType) {
+            if (saveGameCreatorChanges()) {
+                launchGame(gameType);
+            }
+        }
+
+        // =========================================================================
+        // 6. HERO CARD 2: แนวทางการสอนและตัวชี้วัดทุกวิชา (STANDARDS & INDICATORS)
+        // =========================================================================
+        function renderStandardsModal(levelIdx) {
+            const current = standardsData[levelIdx];
+            const html = `
+                <div class="font-sans space-y-5">
+                    <div class="flex flex-wrap gap-2 bg-slate-100 dark:bg-slate-800 p-1.5 rounded-2xl">
+                        ${standardsData.map((lvl, idx) => `
+                            <button onclick="renderStandardsModal(${idx})" class="flex-1 py-2 px-3 rounded-xl text-xs sm:text-sm font-bold transition ${idx === levelIdx ? 'bg-emerald-600 text-white shadow' : 'text-slate-600 dark:text-slate-300 hover:bg-white dark:hover:bg-slate-700'}">
+                                ${lvl.level}
+                            </button>
+                        `).join('')}
+                    </div>
+
+                    <div class="space-y-3">
+                        ${current.areas.map((item, idx) => `
+                            <div class="p-4 rounded-2xl bg-white dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 shadow-sm space-y-2">
+                                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                                    <span class="font-bold text-emerald-700 dark:text-emerald-400 text-sm">${item.area}</span>
+                                    <button onclick="sendIndicatorToLessonPlan('${current.level}', '${item.area}', '${item.indicator.replace(/'/g, "\\'")}')" class="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold flex items-center gap-1.5 self-start sm:self-auto transition">
+                                        <i class="fa-solid fa-paper-plane"></i> ส่งไปเขียนแผนการสอน
+                                    </button>
+                                </div>
+                                <p class="text-xs text-slate-500 dark:text-slate-400"><strong>มาตรฐานการเรียนรู้:</strong> ${item.standard}</p>
+                                <p class="text-xs sm:text-sm text-slate-800 dark:text-slate-200 bg-slate-50 dark:bg-slate-900 p-2.5 rounded-xl border border-slate-100 dark:border-slate-800">
+                                    <strong>ผลการเรียนรู้ที่คาดหวัง (ตัวชี้วัด):</strong> ${item.indicator}
+                                </p>
+                                <p class="text-xs text-teal-700 dark:text-teal-300">
+                                    <i class="fa-solid fa-lightbulb text-amber-500 mr-1"></i> <strong>แนวทางการจัดกิจกรรมพบกลุ่ม/กรต.:</strong> ${item.guidance}
+                                </p>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+            `;
+            openWorkspaceModal('แนวทางการสอนและตัวชี้วัดทุกวิชา', 'หลักสูตร กศน. 2551 ครบ 5 สาระ 3 ระดับชั้น', 'fa-compass', 'bg-emerald-600', html);
+        }
+
+        function sendIndicatorToLessonPlan(level, subject, indicator) {
+            renderLessonPlanModal({ level, subject, topic: indicator });
+            showToast('ส่งตัวชี้วัดเข้าสู่ระบบเขียนแผนการสอนเรียบร้อยแล้ว');
+        }
+
+        // =========================================================================
+        // 7. HERO CARD 3: คลังเนื้อหาตามหลักสูตร กศน. 2551 ส่งเข้าเกมได้
+        // =========================================================================
+        function renderCurriculumBankModal(selectedArea) {
+            const filtered = selectedArea === 'all' ? curriculumBankData : curriculumBankData.filter(c => c.area.includes(selectedArea));
+
+            const html = `
+                <div class="font-sans space-y-5">
+                    <div class="flex flex-wrap gap-2">
+                        <button onclick="renderCurriculumBankModal('all')" class="px-3 py-1.5 rounded-xl text-xs font-bold ${selectedArea === 'all' ? 'bg-blue-600 text-white' : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300'}">ทั้งหมด 5 สาระ</button>
+                        <button onclick="renderCurriculumBankModal('ทักษะการเรียนรู้')" class="px-3 py-1.5 rounded-xl text-xs font-bold ${selectedArea === 'ทักษะการเรียนรู้' ? 'bg-blue-600 text-white' : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300'}">1. ทักษะการเรียนรู้</button>
+                        <button onclick="renderCurriculumBankModal('ความรู้พื้นฐาน')" class="px-3 py-1.5 rounded-xl text-xs font-bold ${selectedArea === 'ความรู้พื้นฐาน' ? 'bg-blue-600 text-white' : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300'}">2. ความรู้พื้นฐาน</button>
+                        <button onclick="renderCurriculumBankModal('ประกอบอาชีพ')" class="px-3 py-1.5 rounded-xl text-xs font-bold ${selectedArea === 'ประกอบอาชีพ' ? 'bg-blue-600 text-white' : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300'}">3. การประกอบอาชีพ</button>
+                        <button onclick="renderCurriculumBankModal('ดำเนินชีวิต')" class="px-3 py-1.5 rounded-xl text-xs font-bold ${selectedArea === 'ดำเนินชีวิต' ? 'bg-blue-600 text-white' : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300'}">4. ทักษะการดำเนินชีวิต</button>
+                        <button onclick="renderCurriculumBankModal('พัฒนาสังคม')" class="px-3 py-1.5 rounded-xl text-xs font-bold ${selectedArea === 'พัฒนาสังคม' ? 'bg-blue-600 text-white' : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300'}">5. การพัฒนาสังคม</button>
+                    </div>
+
+                    <div class="space-y-4">
+                        ${filtered.map(pack => `
+                            <div class="p-5 rounded-2xl bg-white dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 shadow-sm">
+                                <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 pb-3 border-b border-slate-100 dark:border-slate-700">
+                                    <div>
+                                        <div class="flex items-center gap-2 mb-1">
+                                            <span class="px-2.5 py-0.5 rounded-md bg-blue-100 dark:bg-blue-900/50 text-blue-700 dark:text-blue-300 text-xs font-bold">${pack.level}</span>
+                                            <span class="text-xs font-semibold text-slate-500">${pack.area} (${pack.code})</span>
+                                        </div>
+                                        <h4 class="font-bold text-slate-900 dark:text-white text-base">${pack.title}</h4>
+                                    </div>
+                                    <div class="flex flex-wrap gap-2">
+                                        <button onclick="sendCurriculumPackToGame('${pack.id}', 'choose')" class="px-3.5 py-2 rounded-xl bg-orange-500 hover:bg-orange-600 text-white text-xs font-bold shadow-sm flex items-center gap-1.5 transition">
+                                            <i class="fa-solid fa-gamepad"></i> ส่งเข้าเกมทันที
+                                        </button>
+                                        <button onclick="printCurriculumWorksheet('${pack.id}')" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-sm flex items-center gap-1.5 transition">
+                                            <i class="fa-solid fa-print"></i> พิมพ์ใบงาน
+                                        </button>
+                                        <a href="${pack.ebookUrl}" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-700 hover:bg-slate-200 text-slate-700 dark:text-slate-200 text-xs font-bold flex items-center gap-1.5 transition">
+                                            <i class="fa-solid fa-file-pdf text-rose-500"></i> E-Book
+                                        </a>
+                                    </div>
+                                </div>
+
+                                <div class="mt-3 grid grid-cols-1 sm:grid-cols-2 gap-2">
+                                    ${pack.items.map(it => `
+                                        <div class="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-900 text-xs border border-slate-100 dark:border-slate-800">
+                                            <span class="font-bold text-blue-700 dark:text-blue-400">${it.term}:</span>
+                                            <span class="text-slate-600 dark:text-slate-300">${it.definition}</span>
+                                        </div>
+                                    `).join('')}
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+            `;
+            openWorkspaceModal('คลังเนื้อหาตามหลักสูตร กศน. 2551', 'เลือกชุดเนื้อหาเพื่อส่งเข้าเกมในห้องเรียน พิมพ์ใบงาน หรือเปิดอ่านหนังสือเรียน', 'fa-book-open-reader', 'bg-blue-600', html);
+        }
+
+        function sendCurriculumPackToGame(packId, mode) {
+            const pack = curriculumBankData.find(p => p.id === packId);
+            if (!pack) return;
+
+            saveActiveDeck({
+                title: pack.title,
+                level: pack.level,
+                subjectCode: pack.code,
+                items: pack.items
+            });
+
+            // Show Game Selector Popup inside Modal
+            const html = `
+                <div class="font-sans text-center space-y-6 py-4">
+                    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold">
+                        <i class="fa-solid fa-circle-check"></i> โหลดเนื้อหา "${pack.title}" (${pack.items.length} ข้อ) เข้าสู่ระบบเกมแล้ว!
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-900 dark:text-white">เลือกรูปแบบเกมที่ต้องการเปิดเล่นในห้องเรียน</h3>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-2xl mx-auto">
+                        <button onclick="launchGame('matching')" class="p-5 rounded-2xl bg-gradient-to-br from-purple-600 to-indigo-700 text-white text-left shadow-lg hover:scale-[1.02] transition">
+                            <i class="fa-solid fa-clone text-2xl mb-2"></i>
+                            <div class="font-bold text-base">1. เกมจับคู่เปิดการ์ด</div>
+                            <p class="text-xs text-purple-100 mt-1">เปิดแผ่นป้ายจับคู่คำศัพท์กับความหมายให้ถูกต้อง</p>
+                        </button>
+                        <button onclick="launchGame('board')" class="p-5 rounded-2xl bg-gradient-to-br from-blue-600 to-cyan-700 text-white text-left shadow-lg hover:scale-[1.02] transition">
+                            <i class="fa-solid fa-table-cells text-2xl mb-2"></i>
+                            <div class="font-bold text-base">2. เกมกระดานคำถามชิงแต้ม</div>
+                            <p class="text-xs text-blue-100 mt-1">เลือกหมายเลขคำถามบนกระดานเพื่อสะสมคะแนน</p>
+                        </button>
+                        <button onclick="launchGame('tugofwar')" class="p-5 rounded-2xl bg-gradient-to-br from-rose-600 to-orange-600 text-white text-left shadow-lg hover:scale-[1.02] transition">
+                            <i class="fa-solid fa-people-pulling text-2xl mb-2"></i>
+                            <div class="font-bold text-base">3. เกมดึงเชือกตอบเร็ว (2 ทีม)</div>
+                            <p class="text-xs text-rose-100 mt-1">แบ่งนักศึกษา 2 ทีม แข่งกันตอบคำถามดึงเชือกชิงชัย</p>
+                        </button>
+                        <button onclick="launchGame('balloon')" class="p-5 rounded-2xl bg-gradient-to-br from-sky-500 to-teal-600 text-white text-left shadow-lg hover:scale-[1.02] transition">
+                            <i class="fa-solid fa-wind text-2xl mb-2"></i>
+                            <div class="font-bold text-base">4. เกมทายคำลูกโป่งไม่แตก</div>
+                            <p class="text-xs text-sky-100 mt-1">อ่านคำใบ้แล้วเลือกตัวอักษรทายคำศัพท์ให้ถูกต้อง</p>
+                        </button>
+                    </div>
+                </div>
+            `;
+            openWorkspaceModal('ส่งเนื้อหาเข้าเกมเรียบร้อย', pack.title, 'fa-gamepad', 'bg-orange-500', html);
+        }
+
+        function printCurriculumWorksheet(packId) {
+            const pack = curriculumBankData.find(p => p.id === packId);
+            if (!pack) return;
+            incrementStat('worksheetsPrinted');
+
+            const printArea = document.getElementById('print-area');
+            printArea.innerHTML = `
+                <div style="font-family: 'Sarabun', sans-serif; line-height: 1.6;">
+                    <div style="text-align: center; border-bottom: 2px solid #000; padding-bottom: 10px; margin-bottom: 20px;">
+                        <h2 style="margin: 0; font-size: 20px;">ใบงานการเรียนรู้ด้วยตนเอง (กรต.) / พบกลุ่ม</h2>
+                        <p style="margin: 4px 0; font-size: 15px;">ศกร.ระดับตำบลขามทะเลสอ สังกัด สกร.ระดับอำเภอขามทะเลสอ จ.นครราชสีมา</p>
+                        <p style="margin: 0; font-size: 14px;"><strong>รายวิชา:</strong> ${pack.title} (${pack.code}) | <strong>ระดับ:</strong> ${pack.level}</p>
+                    </div>
+                    <p>ชื่อ-นามสกุล นักศึกษา ........................................................................ รหัสนักศึกษา .......................................</p>
+                    <h3 style="margin-top: 20px; font-size: 16px;">ตอนที่ 1 : ให้นักศึกษาอธิบายความหมายของคำสำคัญต่อไปนี้</h3>
+                    ${pack.items.map((it, idx) => `
+                        <div style="margin-bottom: 16px;">
+                            <p style="margin: 0;"><strong>${idx + 1}. ${it.term}</strong> หมายถึง ...........................................................................................................................................</p>
+                            <p style="margin: 4px 0 0 20px;">....................................................................................................................................................................................</p>
+                        </div>
+                    `).join('')}
+                    <h3 style="margin-top: 24px; font-size: 16px;">ตอนที่ 2 : จงเลือกคำตอบที่ถูกต้องที่สุดเพียงข้อเดียว</h3>
+                    ${pack.items.map((it, idx) => `
+                        <div style="margin-bottom: 14px;">
+                            <p style="margin: 0;"><strong>ข้อ ${idx + 1}. ${it.question}</strong></p>
+                            <p style="margin: 4px 0 0 16px;">${(it.choices || [it.answer]).map((c, ci) => `(${['ก','ข','ค','ง'][ci]}) ${c} &nbsp;&nbsp;&nbsp;`).join('')}</p>
+                        </div>
+                    `).join('')}
+                </div>
+            `;
+            printArea.classList.remove('hidden');
+            window.print();
+            printArea.classList.add('hidden');
+        }
+
+        // =========================================================================
+        // 8. FOUR INTERACTIVE CLASSROOM GAMES (รับข้อมูลจาก Active Deck ได้จริง)
+        // =========================================================================
+        function launchGame(type) {
+            incrementStat('gamesPlayed');
+            if (type === 'matching') renderMatchingGame();
+            else if (type === 'board') renderBoardGame();
+            else if (type === 'tugofwar') renderTugOfWarGame();
+            else if (type === 'balloon') renderBalloonGame();
+        }
+
+        // --- GAME 1: จับคู่เปิดการ์ด (Matching Cards) ---
+        let matchingState = { flipped: [], matchedCount: 0, lock: false };
+        function renderMatchingGame() {
+            const deckItems = activeGameDeck.items.slice(0, 6); // Max 6 pairs = 12 cards
+            let cards = [];
+            deckItems.forEach((item, idx) => {
+                cards.push({ id: idx, type: 'term', text: item.term });
+                cards.push({ id: idx, type: 'def', text: item.definition });
+            });
+            cards = cards.sort(() => 0.5 - Math.random());
+            matchingState = { flipped: [], matchedCount: 0, totalPairs: deckItems.length, lock: false };
+
+            const html = `
+                <div class="font-sans space-y-4">
+                    <div class="flex flex-wrap items-center justify-between gap-2 bg-purple-50 dark:bg-purple-950/40 p-3.5 rounded-2xl border border-purple-200 dark:border-purple-800">
+                        <div class="text-xs sm:text-sm font-bold text-purple-900 dark:text-purple-200">
+                            ชุดเนื้อหา: ${activeGameDeck.title} | จับคู่สำเร็จ: <span id="match-score" class="text-purple-600 text-base">0</span> / ${deckItems.length} คู่
+                        </div>
+                        <button onclick="renderMatchingGame()" class="px-3 py-1.5 rounded-xl bg-purple-600 text-white text-xs font-bold">
+                            <i class="fa-solid fa-rotate-right mr-1"></i> สับไพ่เริ่มใหม่
+                        </button>
+                    </div>
+                    <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3">
+                        ${cards.map((c, i) => `
+                            <button onclick="flipMatchCard(this, ${c.id}, '${c.type}')" data-card-idx="${i}" class="match-card h-28 sm:h-32 rounded-2xl bg-gradient-to-br from-purple-600 to-indigo-700 text-white font-bold p-3 flex items-center justify-center text-center shadow-md hover:scale-[1.02] transition text-xs sm:text-sm leading-snug">
+                                <span class="card-face-front text-2xl opacity-80"><i class="fa-solid fa-question"></i></span>
+                                <span class="card-face-back hidden">${c.text}</span>
+                            </button>
+                        `).join('')}
+                    </div>
+                </div>
+            `;
+            openWorkspaceModal('เกมจับคู่เปิดการ์ด (Matching Cards)', activeGameDeck.title, 'fa-clone', 'bg-purple-600', html);
+        }
+
+        function flipMatchCard(btn, pairId, type) {
+            if (matchingState.lock || btn.classList.contains('matched') || matchingState.flipped.some(f => f.btn === btn)) return;
+
+            btn.className = 'match-card h-28 sm:h-32 rounded-2xl bg-white dark:bg-slate-800 border-2 border-purple-500 text-slate-800 dark:text-white font-bold p-3 flex items-center justify-center text-center shadow text-xs sm:text-sm leading-snug';
+            btn.querySelector('.card-face-front').classList.add('hidden');
+            btn.querySelector('.card-face-back').classList.remove('hidden');
+
+            matchingState.flipped.push({ btn, pairId, type });
+
+            if (matchingState.flipped.length === 2) {
+                matchingState.lock = true;
+                const [first, second] = matchingState.flipped;
+                if (first.pairId === second.pairId && first.type !== second.type) {
+                    first.btn.classList.add('matched', '!bg-emerald-50', '!border-emerald-500', '!text-emerald-900');
+                    second.btn.classList.add('matched', '!bg-emerald-50', '!border-emerald-500', '!text-emerald-900');
+                    matchingState.matchedCount++;
+                    document.getElementById('match-score').textContent = matchingState.matchedCount;
+                    matchingState.flipped = [];
+                    matchingState.lock = false;
+                    if (matchingState.matchedCount === matchingState.totalPairs) {
+                        showToast('ยินดีด้วย! จับคู่สำเร็จครบทุกข้อแล้ว');
+                    }
+                } else {
+                    setTimeout(() => {
+                        [first, second].forEach(item => {
+                            item.btn.className = 'match-card h-28 sm:h-32 rounded-2xl bg-gradient-to-br from-purple-600 to-indigo-700 text-white font-bold p-3 flex items-center justify-center text-center shadow-md hover:scale-[1.02] transition text-xs sm:text-sm leading-snug';
+                            item.btn.querySelector('.card-face-front').classList.remove('hidden');
+                            item.btn.querySelector('.card-face-back').classList.add('hidden');
+                        });
+                        matchingState.flipped = [];
+                        matchingState.lock = false;
+                    }, 900);
+                }
+            }
+        }
+
+        // --- GAME 2: เกมกระดานคำถามชิงแต้ม (Quiz Board) ---
+        let boardScore = 0;
+        function renderBoardGame() {
+            boardScore = 0;
+            const items = activeGameDeck.items;
+            const html = `
+                <div class="font-sans space-y-5">
+                    <div class="flex items-center justify-between bg-indigo-50 dark:bg-indigo-950/40 p-4 rounded-2xl border border-indigo-200 dark:border-indigo-800">
+                        <div>
+                            <span class="text-xs text-indigo-600 font-bold block">คะแนนสะสมรวม</span>
+                            <span id="board-score-val" class="text-2xl font-bold text-indigo-900 dark:text-white">0 คะแนน</span>
+                        </div>
+                        <button onclick="renderBoardGame()" class="px-3.5 py-2 rounded-xl bg-indigo-600 text-white text-xs font-bold">เริ่มกระดานใหม่</button>
+                    </div>
+
+                    <div id="board-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+                        ${items.map((it, idx) => `
+                            <button onclick="openBoardTile(this, ${idx})" class="h-24 rounded-2xl bg-gradient-to-br from-indigo-600 to-blue-700 hover:from-indigo-500 hover:to-blue-600 text-white font-bold shadow-md flex flex-col items-center justify-center transition">
+                                <span class="text-xs opacity-80">แผ่นป้ายที่ ${idx + 1}</span>
+                                <span class="text-xl mt-0.5">+${(idx + 1) * 100} แต้ม</span>
+                            </button>
+                        `).join('')}
+                    </div>
+
+                    <div id="board-question-box" class="hidden p-5 rounded-2xl bg-white dark:bg-slate-800 border-2 border-indigo-500 shadow-lg space-y-4">
+                        <div class="flex justify-between items-center">
+                            <span id="bq-points" class="px-3 py-1 rounded-full bg-indigo-100 text-indigo-800 text-xs font-bold"></span>
+                        </div>
+                        <h4 id="bq-text" class="text-base sm:text-lg font-bold text-slate-900 dark:text-white"></h4>
+                        <div id="bq-choices" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
+                    </div>
+                </div>
+            `;
+            openWorkspaceModal('เกมกระดานคำถามชิงแต้ม', activeGameDeck.title, 'fa-table-cells', 'bg-indigo-600', html);
+        }
+
+        function openBoardTile(btn, idx) {
+            if (btn.disabled) return;
+            btn.disabled = true;
+            btn.className = 'h-24 rounded-2xl bg-slate-200 dark:bg-slate-800 text-slate-400 font-bold flex items-center justify-center text-xs';
+            btn.innerHTML = 'เปิดแล้ว';
+
+            const item = activeGameDeck.items[idx];
+            const pts = (idx + 1) * 100;
+            const box = document.getElementById('board-question-box');
+            box.classList.remove('hidden');
+            document.getElementById('bq-points').textContent = `ชิงรางวัล ${pts} คะแนน`;
+            document.getElementById('bq-text').textContent = item.question;
+
+            const choices = item.choices || [item.answer, 'ตัวเลือกที่ 2', 'ตัวเลือกที่ 3', 'ตัวเลือกที่ 4'];
+            document.getElementById('bq-choices').innerHTML = choices.map(ch => `
+                <button onclick="answerBoardTile(this, '${ch.replace(/'/g, "\\'")}', '${item.answer.replace(/'/g, "\\'")}', ${pts})" class="p-3 rounded-xl border border-slate-300 dark:border-slate-600 hover:bg-indigo-50 dark:hover:bg-slate-700 text-left text-xs sm:text-sm font-semibold transition">
+                    ${ch}
+                </button>
+            `).join('');
+        }
+
+        function answerBoardTile(btn, selected, correct, pts) {
+            const allBtns = document.getElementById('bq-choices').querySelectorAll('button');
+            allBtns.forEach(b => b.disabled = true);
+
+            if (selected === correct) {
+                btn.className = 'p-3 rounded-xl bg-emerald-600 text-white text-left text-xs sm:text-sm font-bold';
+                boardScore += pts;
+                document.getElementById('board-score-val').textContent = `${boardScore} คะแนน`;
+                showToast(`ถูกต้อง! รับเพิ่ม +${pts} คะแนน`);
+            } else {
+                btn.className = 'p-3 rounded-xl bg-rose-600 text-white text-left text-xs sm:text-sm font-bold';
+                showToast(`ยังไม่ถูก! คำตอบคือ: ${correct}`, 'error');
+            }
+        }
+
+        // --- GAME 3: เกมดึงเชือกตอบเร็ว 2 ทีม (Tug of War) ---
+        let tugState = { ropePos: 50, qIdx: 0 };
+        function renderTugOfWarGame() {
+            tugState = { ropePos: 50, qIdx: 0 };
+            const item = activeGameDeck.items[0];
+            const choices = item.choices || [item.answer, 'คำตอบหลอก 1', 'คำตอบหลอก 2'];
+
+            const html = `
+                <div class="font-sans space-y-5">
+                    <!-- Rope Visual Arena -->
+                    <div class="bg-slate-100 dark:bg-slate-800 p-5 rounded-3xl border border-slate-200 dark:border-slate-700">
+                        <div class="flex justify-between font-bold text-sm mb-3">
+                            <span class="text-blue-600"><i class="fa-solid fa-users mr-1"></i> ทีม A (สีน้ำเงิน)</span>
+                            <span id="tug-status" class="text-xs text-slate-500">ดึงเชือกให้ถึงฝั่งตนเองเพื่อชนะ!</span>
+                            <span class="text-rose-600">ทีม B (สีแดง) <i class="fa-solid fa-users ml-1"></i></span>
+                        </div>
+                        <div class="relative h-12 bg-white dark:bg-slate-900 rounded-full border-2 border-slate-300 dark:border-slate-700 flex items-center overflow-hidden">
+                            <div class="absolute inset-y-0 left-1/2 w-0.5 bg-amber-500 z-10"></div>
+                            <div id="tug-marker" style="left: 50%;" class="absolute -translate-x-1/2 w-10 h-10 rounded-full bg-amber-500 text-white flex items-center justify-center font-bold shadow-lg transition-all duration-300 z-20">
+                                <i class="fa-solid fa-flag"></i>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Question -->
+                    <div class="text-center p-4 rounded-2xl bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800">
+                        <span class="text-xs font-bold text-amber-700">คำถามข้อที่ <span id="tug-q-num">1</span></span>
+                        <h4 id="tug-q-text" class="text-base sm:text-lg font-bold text-slate-900 dark:text-white mt-1">${item.question}</h4>
+                    </div>
+
+                    <!-- Two Team Controls -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div class="p-4 rounded-2xl bg-blue-50 dark:bg-blue-950/30 border-2 border-blue-500 space-y-2">
+                            <div class="font-bold text-blue-700 dark:text-blue-300 text-sm text-center">ปุ่มตอบทีม A (ดึงไปซ้าย)</div>
+                            <div id="tug-choices-a" class="space-y-2">
+                                ${choices.map(c => `<button onclick="tugAnswer('A', '${c.replace(/'/g, "\\'")}')" class="w-full p-2.5 rounded-xl bg-white dark:bg-slate-800 hover:bg-blue-600 hover:text-white text-xs font-semibold border border-blue-200 transition">${c}</button>`).join('')}
+                            </div>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-rose-50 dark:bg-rose-950/30 border-2 border-rose-500 space-y-2">
+                            <div class="font-bold text-rose-700 dark:text-rose-300 text-sm text-center">ปุ่มตอบทีม B (ดึงไปขวา)</div>
+                            <div id="tug-choices-b" class="space-y-2">
+                                ${choices.map(c => `<button onclick="tugAnswer('B', '${c.replace(/'/g, "\\'")}')" class="w-full p-2.5 rounded-xl bg-white dark:bg-slate-800 hover:bg-rose-600 hover:text-white text-xs font-semibold border border-rose-200 transition">${c}</button>`).join('')}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+            openWorkspaceModal('เกมดึงเชือกตอบเร็ว (2 ทีม)', activeGameDeck.title, 'fa-people-pulling', 'bg-rose-600', html);
+        }
+
+        function tugAnswer(team, selected) {
+            const currentItem = activeGameDeck.items[tugState.qIdx];
+            if (selected === currentItem.answer) {
+                tugState.ropePos += (team === 'A' ? -15 : 15);
+                showToast(`ทีม ${team} ตอบถูก! ดึงเชือกสำเร็จ`);
+            } else {
+                tugState.ropePos += (team === 'A' ? 10 : -10);
+                showToast(`ทีม ${team} ตอบผิด! เชือกไหลไปฝั่งตรงข้าม`, 'error');
+            }
+
+            tugState.ropePos = Math.max(10, Math.min(90, tugState.ropePos));
+            document.getElementById('tug-marker').style.left = tugState.ropePos + '%';
+
+            if (tugState.ropePos <= 15) {
+                document.getElementById('tug-status').innerHTML = '<span class="text-blue-600 font-bold text-sm">🏆 ทีม A ชนะการแข่งขัน!</span>';
+                return;
+            }
+            if (tugState.ropePos >= 85) {
+                document.getElementById('tug-status').innerHTML = '<span class="text-rose-600 font-bold text-sm">🏆 ทีม B ชนะการแข่งขัน!</span>';
+                return;
+            }
+
+            // Next Question
+            tugState.qIdx = (tugState.qIdx + 1) % activeGameDeck.items.length;
+            const nextItem = activeGameDeck.items[tugState.qIdx];
+            const choices = nextItem.choices || [nextItem.answer, 'ตัวเลือก 2', 'ตัวเลือก 3'];
+            document.getElementById('tug-q-num').textContent = tugState.qIdx + 1;
+            document.getElementById('tug-q-text').textContent = nextItem.question;
+            document.getElementById('tug-choices-a').innerHTML = choices.map(c => `<button onclick="tugAnswer('A', '${c.replace(/'/g, "\\'")}')" class="w-full p-2.5 rounded-xl bg-white dark:bg-slate-800 hover:bg-blue-600 hover:text-white text-xs font-semibold border border-blue-200 transition">${c}</button>`).join('');
+            document.getElementById('tug-choices-b').innerHTML = choices.map(c => `<button onclick="tugAnswer('B', '${c.replace(/'/g, "\\'")}')" class="w-full p-2.5 rounded-xl bg-white dark:bg-slate-800 hover:bg-rose-600 hover:text-white text-xs font-semibold border border-rose-200 transition">${c}</button>`).join('');
+        }
+
+        // --- GAME 4: เกมทายคำลูกโป่งไม่แตก (Balloon Word Guess) ---
+        let balloonState = { idx: 0, lives: 5, guessed: [] };
+        function renderBalloonGame() {
+            balloonState = { idx: 0, lives: 5, guessed: [] };
+            const html = `<div id="balloon-game-root" class="font-sans"></div>`;
+            openWorkspaceModal('เกมทายคำลูกโป่งไม่แตก', activeGameDeck.title, 'fa-wind', 'bg-sky-600', html);
+            updateBalloonScreen();
+        }
+
+        function updateBalloonScreen() {
+            const root = document.getElementById('balloon-game-root');
+            if (!root) return;
+            const item = activeGameDeck.items[balloonState.idx];
+            const word = item.term.replace(/\s+/g, '');
+            const chars = Array.from(word);
+
+            const masked = chars.map(ch => (balloonState.guessed.includes(ch) || !/[ก-๙a-zA-Z0-9]/.test(ch)) ? ch : '_');
+            const isWin = !masked.includes('_');
+            const isLose = balloonState.lives <= 0;
+
+            // Thai + Eng Keyboard Pool
+            const keyPool = Array.from(new Set([...chars, 'ก', 'ข', 'ค', 'ง', 'จ', 'ช', 'ด', 'ต', 'น', 'บ', 'ป', 'พ', 'ม', 'ย', 'ร', 'ล', 'ว', 'ส', 'ห', 'อ', 'ะ', 'า', 'ิ', 'ี', 'ึ', 'ื', 'ุ', 'ู', 'เ', 'แ', 'โ', 'ใ', 'ไ', 'ั', '่', '้', 'S', 'D', 'L', 'N', 'E', 'T'])).slice(0, 28);
+
+            root.innerHTML = `
+                <div class="space-y-5 text-center">
+                    <div class="flex items-center justify-between bg-sky-50 dark:bg-sky-950/40 p-3.5 rounded-2xl border border-sky-200 dark:border-sky-800">
+                        <span class="text-xs font-bold text-sky-800 dark:text-sky-300">คำที่ ${balloonState.idx + 1} / ${activeGameDeck.items.length}</span>
+                        <div class="flex items-center gap-1 text-lg">
+                            ${Array.from({length: 5}).map((_, i) => `<span class="${i < balloonState.lives ? 'opacity-100' : 'opacity-20 grayscale'}">🎈</span>`).join('')}
+                        </div>
+                    </div>
+
+                    <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+                        <span class="text-xs font-bold text-slate-400 block mb-1">คำใบ้ / ความหมาย:</span>
+                        <p class="text-sm sm:text-base font-bold text-slate-800 dark:text-white">${item.definition}</p>
+                    </div>
+
+                    <div class="flex flex-wrap justify-center gap-2 py-2">
+                        ${masked.map(m => `<span class="w-10 h-12 rounded-xl bg-white dark:bg-slate-800 border-2 border-sky-500 flex items-center justify-center text-xl font-bold text-sky-700 dark:text-sky-300 shadow-sm">${m}</span>`).join('')}
+                    </div>
+
+                    ${isWin ? `
+                        <div class="p-4 rounded-2xl bg-emerald-100 text-emerald-900 font-bold text-sm">
+                            🎉 ถูกต้อง! คำศัพท์คือ "${item.term}"
+                            <button onclick="nextBalloonWord()" class="ml-3 px-4 py-1.5 rounded-xl bg-emerald-600 text-white text-xs">คำถัดไป →</button>
+                        </div>
+                    ` : isLose ? `
+                        <div class="p-4 rounded-2xl bg-rose-100 text-rose-900 font-bold text-sm">
+                            💥 ลูกโป่งแตกหมดแล้ว! คำตอบคือ "${item.term}"
+                            <button onclick="nextBalloonWord()" class="ml-3 px-4 py-1.5 rounded-xl bg-rose-600 text-white text-xs">ลองคำถัดไป →</button>
+                        </div>
+                    ` : `
+                        <div class="flex flex-wrap justify-center gap-1.5 max-w-xl mx-auto">
+                            ${keyPool.map(k => {
+                                const used = balloonState.guessed.includes(k);
+                                return `<button onclick="guessBalloonChar('${k}')" ${used ? 'disabled' : ''} class="w-9 h-9 rounded-lg font-bold text-sm ${used ? 'bg-slate-200 text-slate-400' : 'bg-sky-600 hover:bg-sky-500 text-white shadow-sm'} transition">${k}</button>`;
+                            }).join('')}
+                        </div>
+                    `}
+                </div>
+            `;
+        }
+
+        function guessBalloonChar(ch) {
+            if (balloonState.guessed.includes(ch)) return;
+            balloonState.guessed.push(ch);
+            const word = activeGameDeck.items[balloonState.idx].term.replace(/\s+/g, '');
+            if (!word.includes(ch)) {
+                balloonState.lives--;
+            }
+            updateBalloonScreen();
+        }
+
+        function nextBalloonWord() {
+            balloonState.idx = (balloonState.idx + 1) % activeGameDeck.items.length;
+            balloonState.lives = 5;
+            balloonState.guessed = [];
+            updateBalloonScreen();
+        }
+
+        // =========================================================================
+        // 9. OTHER TEACHER TOOLS (แผนการสอน, สุ่มชื่อ, จับเวลา, คำนวณหน่วยกิต, เกียรติบัตร ฯลฯ)
+        // =========================================================================
+        
+        // --- Lesson Plan (ONIE MODEL) ---
+        function renderLessonPlanModal(prefill = {}) {
+            const levelVal = prefill.level || 'มัธยมศึกษาตอนต้น';
+            const subjectVal = prefill.subject || 'พว21001 วิทยาศาสตร์';
+            const topicVal = prefill.topic || 'กระบวนการทางวิทยาศาสตร์และเทคโนโลยีในท้องถิ่น';
+
+            const html = `
+                <div class="font-sans space-y-4">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 bg-slate-50 dark:bg-slate-800 p-4 rounded-2xl border border-slate-200 dark:border-slate-700">
+                        <div>
+                            <label class="block text-xs font-bold mb-1">ระดับชั้น</label>
+                            <input type="text" id="lp-level" value="${levelVal}" class="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-600 dark:bg-slate-900 text-sm">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold mb-1">รูปแบบการเรียนรู้</label>
+                            <select id="lp-mode" class="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-600 dark:bg-slate-900 text-sm">
+                                <option>การพบกลุ่ม (3 ชั่วโมง)</option>
+                                <option>การเรียนรู้ด้วยตนเอง (กรต.)</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold mb-1">รายวิชา / สาระการเรียนรู้</label>
+                            <input type="text" id="lp-subject" value="${subjectVal}" class="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-600 dark:bg-slate-900 text-sm">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold mb-1">ตัวชี้วัด / หัวเรื่องการเรียนรู้</label>
+                            <input type="text" id="lp-topic" value="${topicVal}" class="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-600 dark:bg-slate-900 text-sm">
+                        </div>
+                        <div class="sm:col-span-2">
+                            <button onclick="generateLessonPlanContent()" class="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow">
+                                <i class="fa-solid fa-wand-magic-sparkles mr-1"></i> สร้างโครงร่างแผนการจัดการเรียนรู้ (ONIE MODEL)
+                            </button>
+                        </div>
+                    </div>
+
+                    <div>
+                        <div class="flex justify-between items-center mb-2">
+                            <span class="text-xs font-bold text-slate-600 dark:text-slate-300">ผลลัพธ์แผนการสอน (แก้ไขและคัดลอกไปวางใน Word ได้ทันที)</span>
+                            <button onclick="copyLpText()" class="px-3 py-1.5 rounded-lg bg-slate-900 text-white text-xs font-bold"><i class="fa-regular fa-copy mr-1"></i> คัดลอกแผน</button>
+                        </div>
+                        <textarea id="lp-textarea" rows="10" class="w-full p-4 rounded-2xl border border-slate-300 dark:border-slate-700 dark:bg-slate-800 font-body text-sm leading-relaxed"></textarea>
+                    </div>
+                </div>
+            `;
+            openWorkspaceModal('ระบบเขียนแผนการจัดการเรียนรู้ (ONIE MODEL)', 'สำหรับครู ศกร.ระดับตำบลขามทะเลสอ', 'fa-file-signature', 'bg-teal-600', html);
+            generateLessonPlanContent();
+        }
+
+        function generateLessonPlanContent() {
+            incrementStat('plansCreated');
+            const lvl = document.getElementById('lp-level').value;
+            const mode = document.getElementById('lp-mode').value;
+            const sub = document.getElementById('lp-subject').value;
+            const top = document.getElementById('lp-topic').value;
+
+            document.getElementById('lp-textarea').value = `แผนการจัดการเรียนรู้รายสัปดาห์ (หลักสูตร กศน. พุทธศักราช 2551)
+หน่วยจัดการเรียนรู้ : ศกร.ระดับตำบลขามทะเลสอ (สกร.ระดับอำเภอขามทะเลสอ จ.นครราชสีมา)
+ระดับชั้น : ${lvl} | รูปแบบ : ${mode}
+รายวิชา/สาระ : ${sub}
+ตัวชี้วัด/หัวเรื่อง : ${top}
+
+1. ผลการเรียนรู้ที่คาดหวัง :
+   - ${top}
+   - ผู้เรียนสามารถนำองค์ความรู้ไปประยุกต์ใช้ในชีวิตประจำวันและการพัฒนาชุมชนตำบลขามทะเลสอได้
+
+2. ขั้นตอนการจัดกิจกรรมการเรียนรู้ (ONIE MODEL) :
+   - ขั้นที่ 1 กำหนดสภาพ ปัญหา ความต้องการ (O) : ครูและผู้เรียนร่วมกันแลกเปลี่ยนประสบการณ์เดิมเกี่ยวกับเรื่องที่เรียน
+   - ขั้นที่ 2 แสวงหาข้อมูลและจัดการเรียนรู้ (N) : ผู้เรียนศึกษาจากหนังสือเรียน กศน. ใบความรู้ และสื่อเกมการเรียนรู้ในห้องพบกลุ่ม
+   - ขั้นที่ 3 การปฏิบัติและนำไปประยุกต์ใช้ (I) : ผู้เรียนทำใบงาน สรุปผังความคิด (Mind Mapping) และอภิปรายแลกเปลี่ยนเรียนรู้
+   - ขั้นที่ 4 การประเมินผลการเรียนรู้ (E) : ประเมินจากใบงาน กรต. แบบทดสอบหลังเรียน และการมีส่วนร่วมกิจกรรมกลุ่ม
+
+3. สื่อและแหล่งเรียนรู้ :
+   - หนังสือเรียน กศน. / ใบงาน / แหล่งเรียนรู้ชุมชนตำบลขามทะเลสอ`;
+        }
+
+        function copyLpText() {
+            const ta = document.getElementById('lp-textarea');
+            ta.select();
+            document.execCommand('copy');
+            showToast('คัดลอกแผนการสอนเรียบร้อยแล้ว');
+        }
+
+        // --- Randomizer & Group Maker ---
+        function renderRandomizerModal() {
+            const html = `
+                <div class="font-sans space-y-5">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                        <!-- Random Student -->
+                        <div class="p-5 rounded-2xl bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800 text-center space-y-4">
+                            <h4 class="font-bold text-amber-900 dark:text-amber-300">สุ่มชื่อนักศึกษาตอบคำถาม</h4>
+                            <div id="random-name-display" class="py-6 px-4 rounded-2xl bg-white dark:bg-slate-900 border-2 border-amber-400 text-xl sm:text-2xl font-bold text-slate-900 dark:text-white shadow-inner">
+                                พร้อมสุ่ม (${studentsList.length} คน)
+                            </div>
+                            <button onclick="pickRandomStudent()" class="w-full py-3 rounded-xl bg-amber-500 hover:bg-amber-600 text-white font-bold text-sm shadow">
+                                <i class="fa-solid fa-shuffle mr-1.5"></i> สุ่มรายชื่อนักศึกษา
+                            </button>
+                        </div>
+
+                        <!-- Group Generator -->
+                        <div class="p-5 rounded-2xl bg-blue-50 dark:bg-blue-950/30 border border-blue-200 dark:border-blue-800 space-y-3">
+                            <h4 class="font-bold text-blue-900 dark:text-blue-300">แบ่งกลุ่มนักศึกษาอัตโนมัติ</h4>
+                            <div class="flex items-center gap-2">
+                                <label class="text-xs font-bold">จำนวนกลุ่ม:</label>
+                                <input type="number" id="group-count-input" value="4" min="2" max="10" class="w-20 px-3 py-1.5 rounded-xl border border-slate-300 dark:bg-slate-900 text-sm font-bold">
+                                <button onclick="generateStudentGroups()" class="flex-1 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold">แบ่งกลุ่มทันที</button>
+                            </div>
+                            <div id="groups-output" class="space-y-2 max-h-48 overflow-y-auto text-xs"></div>
+                        </div>
+                    </div>
+                </div>
+            `;
+            openWorkspaceModal('ศูนย์รวมการสุ่ม & แบ่งกลุ่มนักศึกษา', `ดึงข้อมูลจากรายชื่อนักศึกษา ศกร.ตำบลขามทะเลสอ (${studentsList.length} คน)`, 'fa-shuffle', 'bg-amber-500', html);
+        }
+
+        function pickRandomStudent() {
+            const display = document.getElementById('random-name-display');
+            let count = 0;
+            const spin = setInterval(() => {
+                const rand = studentsList[Math.floor(Math.random() * studentsList.length)];
+                display.textContent = rand;
+                count++;
+                if (count > 12) {
+                    clearInterval(spin);
+                    display.classList.add('text-amber-600');
+                }
+            }, 60);
+        }
+
+        function generateStudentGroups() {
+            const numGroups = parseInt(document.getElementById('group-count-input').value) || 4;
+            const shuffled = [...studentsList].sort(() => 0.5 - Math.random());
+            const groups = Array.from({ length: numGroups }, () => []);
+            shuffled.forEach((st, i) => groups[i % numGroups].push(st));
+
+            document.getElementById('groups-output').innerHTML = groups.map((g, idx) => `
+                <div class="p-2.5 rounded-xl bg-white dark:bg-slate-900 border border-blue-200 dark:border-slate-700">
+                    <span class="font-bold text-blue-700 dark:text-blue-400">กลุ่มที่ ${idx + 1} (${g.length} คน):</span>
+                    <span class="text-slate-700 dark:text-slate-300">${g.join(', ')}</span>
+                </div>
+            `).join('');
+        }
+
+        // --- Timer Tool ---
+        function renderTimerModal() {
+            let secondsLeft = 300;
+            const html = `
+                <div class="font-sans text-center space-y-5 py-4">
+                    <div id="timer-display" class="text-5xl sm:text-7xl font-mono font-bold text-slate-900 dark:text-white tracking-wider">05:00</div>
+                    <div class="flex flex-wrap justify-center gap-2">
+                        <button onclick="setTimerSeconds(60)" class="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-bold">1 นาที</button>
+                        <button onclick="setTimerSeconds(180)" class="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-bold">3 นาที</button>
+                        <button onclick="setTimerSeconds(300)" class="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-bold">5 นาที</button>
+                        <button onclick="setTimerSeconds(600)" class="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-bold">10 นาที</button>
+                    </div>
+                    <div class="flex justify-center gap-3">
+                        <button onclick="startCountdownTimer()" class="px-6 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm">เริ่มจับเวลา</button>
+                        <button onclick="pauseCountdownTimer()" class="px-6 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white font-bold text-sm">หยุดชั่วคราว</button>
+                    </div>
+                </div>
+            `;
+            window.currentTimerSec = secondsLeft;
+            openWorkspaceModal('จับเวลาทำกิจกรรมพบกลุ่ม', 'ตั้งเวลาทำใบงานหรือเล่นเกมในห้องเรียน', 'fa-stopwatch', 'bg-pink-600', html);
+        }
+
+        function setTimerSeconds(sec) {
+            pauseCountdownTimer();
+            window.currentTimerSec = sec;
+            updateTimerText();
+        }
+
+        function updateTimerText() {
+            const m = String(Math.floor(window.currentTimerSec / 60)).padStart(2, '0');
+            const s = String(window.currentTimerSec % 60).padStart(2, '0');
+            const el = document.getElementById('timer-display');
+            if (el) el.textContent = `${m}:${s}`;
+        }
+
+        function startCountdownTimer() {
+            if (timerInterval) return;
+            timerInterval = setInterval(() => {
+                if (window.currentTimerSec > 0) {
+                    window.currentTimerSec--;
+                    updateTimerText();
+                } else {
+                    pauseCountdownTimer();
+                    showToast('หมดเวลาทำกิจกรรมแล้ว!');
+                }
+            }, 1000);
+        }
+
+        function pauseCountdownTimer() {
+            if (timerInterval) { clearInterval(timerInterval); timerInterval = null; }
+        }
+
+        // --- Flashcards ---
+        function renderFlashcardsModal() {
+            const html = `
+                <div class="font-sans space-y-4">
+                    <p class="text-xs text-slate-500">คลิกที่บัตรคำเพื่อพลิกดูความหมาย (ดึงข้อมูลจากชุด "${activeGameDeck.title}")</p>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
+                        ${activeGameDeck.items.map(it => `
+                            <div onclick="this.querySelector('.fc-back').classList.toggle('hidden'); this.querySelector('.fc-front').classList.toggle('hidden')" class="cursor-pointer h-36 rounded-2xl p-4 bg-gradient-to-br from-cyan-600 to-blue-700 text-white flex items-center justify-center text-center shadow-md hover:scale-[1.02] transition">
+                                <div class="fc-front font-bold text-lg">${it.term}</div>
+                                <div class="fc-back hidden text-xs sm:text-sm font-body bg-white/15 p-3 rounded-xl">${it.definition}</div>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+            `;
+            openWorkspaceModal('บัตรคำศัพท์ / แฟลชการ์ด (Flashcards)', activeGameDeck.title, 'fa-id-card', 'bg-cyan-600', html);
+        }
+
+        // --- Credit & KPCH Calculator ---
+        function renderCreditCalcModal() {
+            const html = `
+                <div class="font-sans space-y-4">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-xs font-bold mb-1">ระดับชั้นนักศึกษา</label>
+                            <select id="cc-lvl" onchange="runCreditCalc()" class="w-full px-3 py-2 rounded-xl border border-slate-300 dark:bg-slate-800 text-sm font-semibold">
+                                <option value="primary">ประถมศึกษา (บังคับ 36 / เลือก 12 / รวม 48)</option>
+                                <option value="junior" selected>มัธยมศึกษาตอนต้น (บังคับ 40 / เลือก 16 / รวม 56)</option>
+                                <option value="senior">มัธยมศึกษาตอนปลาย (บังคับ 44 / เลือก 32 / รวม 76)</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold mb-1">ชั่วโมง กพช. สะสม (เกณฑ์ 200 ชม.)</label>
+                            <input type="number" id="cc-kpch" oninput="runCreditCalc()" value="180" class="w-full px-3 py-2 rounded-xl border border-slate-300 dark:bg-slate-800 text-sm">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold mb-1">หน่วยกิตวิชาบังคับที่สอบผ่าน</label>
+                            <input type="number" id="cc-comp" oninput="runCreditCalc()" value="35" class="w-full px-3 py-2 rounded-xl border border-slate-300 dark:bg-slate-800 text-sm">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold mb-1">หน่วยกิตวิชาเลือกที่สอบผ่าน</label>
+                            <input type="number" id="cc-elec" oninput="runCreditCalc()" value="16" class="w-full px-3 py-2 rounded-xl border border-slate-300 dark:bg-slate-800 text-sm">
+                        </div>
+                    </div>
+                    <div id="cc-output" class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700"></div>
+                </div>
+            `;
+            openWorkspaceModal('โปรแกรมคำนวณหน่วยกิตและชั่วโมง กพช.', 'ตรวจสอบความพร้อมผู้คาดว่าจะจบหลักสูตร กศน. 2551', 'fa-calculator', 'bg-emerald-600', html);
+            runCreditCalc();
+        }
+
+        function runCreditCalc() {
+            const lvl = document.getElementById('cc-lvl').value;
+            const comp = parseInt(document.getElementById('cc-comp').value) || 0;
+            const elec = parseInt(document.getElementById('cc-elec').value) || 0;
+            const kpch = parseInt(document.getElementById('cc-kpch').value) || 0;
+            const req = { primary: { c: 36, e: 12 }, junior: { c: 40, e: 16 }, senior: { c: 44, e: 32 } }[lvl];
+
+            const mComp = Math.max(0, req.c - comp);
+            const mElec = Math.max(0, req.e - elec);
+            const mKpch = Math.max(0, 200 - kpch);
+
+            document.getElementById('cc-output').innerHTML = `
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-center">
+                    <div class="p-3 rounded-xl bg-white dark:bg-slate-900 border">
+                        <div class="text-xs text-slate-500">วิชาบังคับ (${req.c} นก.)</div>
+                        <div class="font-bold text-base mt-1 ${mComp === 0 ? 'text-emerald-600' : 'text-rose-600'}">${mComp === 0 ? 'ครบเกณฑ์ ✓' : 'ขาด ' + mComp + ' นก.'}</div>
+                    </div>
+                    <div class="p-3 rounded-xl bg-white dark:bg-slate-900 border">
+                        <div class="text-xs text-slate-500">วิชาเลือก (${req.e} นก.)</div>
+                        <div class="font-bold text-base mt-1 ${mElec === 0 ? 'text-emerald-600' : 'text-rose-600'}">${mElec === 0 ? 'ครบเกณฑ์ ✓' : 'ขาด ' + mElec + ' นก.'}</div>
+                    </div>
+                    <div class="p-3 rounded-xl bg-white dark:bg-slate-900 border">
+                        <div class="text-xs text-slate-500">กพช. (200 ชม.)</div>
+                        <div class="font-bold text-base mt-1 ${mKpch === 0 ? 'text-emerald-600' : 'text-rose-600'}">${mKpch === 0 ? 'ครบเกณฑ์ ✓' : 'ขาด ' + mKpch + ' ชม.'}</div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // --- N-NET Quiz ---
+        function renderNnetQuizModal() {
+            const html = `
+                <div class="font-sans space-y-4">
+                    <div class="flex justify-between items-center bg-rose-50 dark:bg-rose-950/30 p-3.5 rounded-2xl border border-rose-200">
+                        <span class="text-xs font-bold text-rose-800 dark:text-rose-300">แนวข้อสอบวัดผลสัมฤทธิ์ & ข้อสอบระดับชาติ N-NET</span>
+                        <a href="https://www.google.com/search?q=ข้อสอบ+N-NET+กศน+พร้อมเฉลย+pdf" target="_blank" class="px-3 py-1.5 rounded-xl bg-rose-600 text-white text-xs font-bold">ค้นหาข้อสอบเก่าเพิ่ม</a>
+                    </div>
+                    ${activeGameDeck.items.map((it, idx) => `
+                        <div class="p-4 rounded-2xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 space-y-2">
+                            <div class="font-bold text-sm">${idx + 1}. ${it.question}</div>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                                ${(it.choices || [it.answer]).map(c => `
+                                    <button onclick="this.classList.add('${c === it.answer ? '!bg-emerald-600' : '!bg-rose-600'}', '!text-white')" class="p-2.5 rounded-xl border border-slate-200 dark:border-slate-600 text-left text-xs font-medium hover:bg-slate-50 dark:hover:bg-slate-700 transition">${c}</button>
+                                `).join('')}
+                            </div>
+                        </div>
+                    `).join('')}
+                </div>
+            `;
+            openWorkspaceModal('คลังข้อสอบเก่า & ติวเข้ม N-NET', 'คลิกเลือกคำตอบเพื่อตรวจผลทันที', 'fa-file-circle-question', 'bg-red-600', html);
+        }
+
+        // --- Answer Sheet Generator ---
+        function renderAnswerSheetModal() {
+            const html = `
+                <div class="font-sans space-y-4 text-center py-3">
+                    <p class="text-sm text-slate-600 dark:text-slate-300">เลือกรูปแบบกระดาษคำตอบปรนัย (ก ข ค ง) สำหรับใช้สอบย่อยในกลุ่ม ศกร.ตำบลขามทะเลสอ</p>
+                    <div class="flex justify-center gap-3">
+                        <button onclick="printAnswerSheet(20)" class="px-5 py-3 rounded-2xl bg-violet-600 hover:bg-violet-700 text-white font-bold text-sm shadow">
+                            <i class="fa-solid fa-print mr-1.5"></i> พิมพ์กระดาษคำตอบ 20 ข้อ
+                        </button>
+                        <button onclick="printAnswerSheet(40)" class="px-5 py-3 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm shadow">
+                            <i class="fa-solid fa-print mr-1.5"></i> พิมพ์กระดาษคำตอบ 40 ข้อ
+                        </button>
+                    </div>
+                </div>
+            `;
+            openWorkspaceModal('สร้างกระดาษคำตอบ (แบบฝน)', 'สั่งพิมพ์ขนาด A4 พร้อมใช้งานทันที', 'fa-list-check', 'bg-violet-600', html);
+        }
+
+        function printAnswerSheet(count) {
+            const printArea = document.getElementById('print-area');
+            let rows = '';
+            for (let i = 1; i <= count; i++) {
+                rows += `<div style="display:inline-block; width:45%; margin:4px 2%; font-size:14px;"><strong>ข้อ ${String(i).padStart(2,'0')}.</strong> &nbsp; ( ก ) &nbsp; ( ข ) &nbsp; ( ค ) &nbsp; ( ง )</div>`;
+            }
+            printArea.innerHTML = `
+                <div style="font-family:'Sarabun',sans-serif;">
+                    <h2 style="text-align:center; margin-bottom:4px;">กระดาษคำตอบแบบทดสอบ (${count} ข้อ) - ศกร.ระดับตำบลขามทะเลสอ</h2>
+                    <p style="text-align:center; margin-top:0; font-size:14px;">ชื่อ-สกุล ........................................................... รหัสนักศึกษา .............................. วิชา ..............................</p>
+                    <hr style="margin:15px 0;">
+                    <div>${rows}</div>
+                </div>
+            `;
+            printArea.classList.remove('hidden');
+            window.print();
+            printArea.classList.add('hidden');
+        }
+
+        // --- Certificate Generator ---
+        function renderCertificateModal() {
+            const html = `
+                <div class="font-sans space-y-4">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-xs font-bold mb-1">ชื่อ-นามสกุล ผู้ได้รับเกียรติบัตร</label>
+                            <input type="text" id="cert-name" value="นายสมชาย ใจดี" class="w-full px-3 py-2 rounded-xl border border-slate-300 dark:bg-slate-800 text-sm font-bold">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold mb-1">รายการ / กิจกรรม</label>
+                            <input type="text" id="cert-event" value="ผู้เข้าร่วมโครงการพัฒนาคุณภาพชีวิต (กพช.) ดีเด่น" class="w-full px-3 py-2 rounded-xl border border-slate-300 dark:bg-slate-800 text-sm">
+                        </div>
+                    </div>
+                    <div class="p-6 rounded-2xl border-4 border-double border-amber-500 bg-amber-50/40 text-center space-y-2">
+                        <div class="text-xs font-bold text-amber-700">ศูนย์ส่งเสริมการเรียนรู้ระดับอำเภอขามทะเลสอ</div>
+                        <div class="text-lg font-bold text-slate-900 dark:text-white">ขอมอบเกียรติบัตรฉบับนี้ให้ไว้เพื่อแสดงว่า</div>
+                        <div id="cert-preview-name" class="text-2xl font-bold text-blue-800 dark:text-blue-400 py-1">นายสมชาย ใจดี</div>
+                        <div id="cert-preview-event" class="text-sm text-slate-700 dark:text-slate-300">ผู้เข้าร่วมโครงการพัฒนาคุณภาพชีวิต (กพช.) ดีเด่น</div>
+                        <div class="text-xs text-slate-500 pt-2">ศกร.ระดับตำบลขามทะเลสอ จังหวัดนครราชสีมา</div>
+                    </div>
+                    <div class="text-right">
+                        <button onclick="printCertificate()" class="px-5 py-2.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-bold text-sm shadow">
+                            <i class="fa-solid fa-print mr-1.5"></i> สั่งพิมพ์เกียรติบัตร
+                        </button>
+                    </div>
+                </div>
+            `;
+            openWorkspaceModal('ทำเกียรติบัตรออนไลน์', 'กรอกชื่อนักศึกษาและสั่งพิมพ์ได้ทันที', 'fa-award', 'bg-amber-600', html);
+            document.getElementById('cert-name').oninput = (e) => document.getElementById('cert-preview-name').textContent = e.target.value;
+            document.getElementById('cert-event').oninput = (e) => document.getElementById('cert-preview-event').textContent = e.target.value;
+        }
+
+        function printCertificate() {
+            const name = document.getElementById('cert-name').value;
+            const ev = document.getElementById('cert-event').value;
+            const printArea = document.getElementById('print-area');
+            printArea.innerHTML = `
+                <div style="font-family:'Prompt',sans-serif; border: 8px double #d97706; padding: 60px 40px; text-align: center; margin: 20px;">
+                    <h2 style="font-size: 24px; color: #1e3a8a; margin-bottom: 8px;">ศูนย์ส่งเสริมการเรียนรู้ระดับอำเภอขามทะเลสอ</h2>
+                    <p style="font-size: 16px; color: #475569;">ขอมอบเกียรติบัตรฉบับนี้ให้ไว้เพื่อแสดงว่า</p>
+                    <h1 style="font-size: 34px; color: #b45309; margin: 24px 0;">${name}</h1>
+                    <p style="font-size: 18px; color: #1e293b;">${ev}</p>
+                    <p style="font-size: 15px; color: #64748b; margin-top: 30px;">ให้ไว้ ณ ศกร.ระดับตำบลขามทะเลสอ จังหวัดนครราชสีมา</p>
+                </div>
+            `;
+            printArea.classList.remove('hidden');
+            window.print();
+            printArea.classList.add('hidden');
+        }
+
+        // --- Name Tags ---
+        function renderNameTagsModal() {
+            const html = `
+                <div class="font-sans space-y-4">
+                    <div class="flex justify-between items-center">
+                        <span class="text-xs font-bold text-slate-600 dark:text-slate-300">ตัวอย่างป้ายชื่อจากรายชื่อนักศึกษา (${studentsList.length} คน)</span>
+                        <button onclick="printNameTags()" class="px-4 py-2 rounded-xl bg-blue-600 text-white text-xs font-bold"><i class="fa-solid fa-print mr-1"></i> พิมพ์ป้ายชื่อทั้งหมด</button>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3 max-h-72 overflow-y-auto">
+                        ${studentsList.map((st, idx) => `
+                            <div class="p-3 rounded-xl border-2 border-blue-600 bg-white dark:bg-slate-800 text-center">
+                                <div class="text-[10px] font-bold text-blue-600">ศกร.ระดับตำบลขามทะเลสอ</div>
+                                <div class="font-bold text-sm text-slate-900 dark:text-white my-1">${st}</div>
+                                <div class="text-[10px] text-slate-500">เลขที่ ${idx + 1} | หลักสูตร กศน. 2551</div>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+            `;
+            openWorkspaceModal('ป้ายชื่อ / ป้ายตั้งโต๊ะนักศึกษา', 'สร้างอัตโนมัติจากรายชื่อกลุ่มตำบลขามทะเลสอ', 'fa-id-badge', 'bg-blue-500', html);
+        }
+
+        function printNameTags() {
+            const printArea = document.getElementById('print-area');
+            printArea.innerHTML = `
+                <div style="font-family:'Prompt',sans-serif; display:grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+                    ${studentsList.map((st, i) => `
+                        <div style="border:2px solid #1e3a8a; border-radius:12px; padding:16px; text-align:center;">
+                            <div style="font-size:12px; color:#1e3a8a;">ศกร.ระดับตำบลขามทะเลสอ (กศน. 2551)</div>
+                            <div style="font-size:20px; font-weight:bold; margin:8px 0;">${st}</div>
+                            <div style="font-size:12px; color:#64748b;">เลขที่ ${i + 1}</div>
+                        </div>
+                    `).join('')}
+                </div>
+            `;
+            printArea.classList.remove('hidden');
+            window.print();
+            printArea.classList.add('hidden');
+        }
+
+        // --- Custom Links for Kham Thale So ---
+        function renderCustomLinksModal() {
+            const html = `
+                <div class="font-sans space-y-4">
+                    <form onsubmit="addCustomLink(event)" class="grid grid-cols-1 sm:grid-cols-12 gap-2 bg-slate-50 dark:bg-slate-800 p-3.5 rounded-2xl border border-slate-200 dark:border-slate-700">
+                        <input type="text" id="cl-title" required placeholder="ชื่อลิงก์ เช่น เช็กชื่อพบกลุ่ม 1/2569" class="sm:col-span-5 px-3 py-2 rounded-xl border border-slate-300 dark:bg-slate-900 text-xs">
+                        <input type="url" id="cl-url" required placeholder="https://docs.google.com/..." class="sm:col-span-5 px-3 py-2 rounded-xl border border-slate-300 dark:bg-slate-900 text-xs">
+                        <button type="submit" class="sm:col-span-2 py-2 rounded-xl bg-blue-600 text-white text-xs font-bold">+ เพิ่มลิงก์</button>
+                    </form>
+                    <div class="space-y-2">
+                        ${customLinks.length === 0 ? '<p class="text-center text-xs text-slate-400 py-6">ยังไม่มีลิงก์ที่บันทึกไว้ สามารถเพิ่มลิงก์ Google Drive หรือ Forms ของตำบลได้ด้านบน</p>' : customLinks.map((lk, idx) => `
+                            <div class="p-3 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 flex items-center justify-between">
+                                <a href="${lk.url}" target="_blank" class="text-sm font-bold text-blue-600 hover:underline"><i class="fa-solid fa-link mr-1.5"></i>${lk.title}</a>
+                                <button onclick="removeCustomLink(${idx})" class="text-xs text-rose-500 hover:underline">ลบ</button>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+            `;
+            openWorkspaceModal('ลิงก์งาน ศกร.ระดับตำบลขามทะเลสอ', 'บันทึกลิงก์เอกสาร Google Drive / Forms ประจำตำบล', 'fa-folder-plus', 'bg-slate-700', html);
+        }
+
+        function addCustomLink(e) {
+            e.preventDefault();
+            customLinks.push({ title: document.getElementById('cl-title').value, url: document.getElementById('cl-url').value });
+            localStorage.setItem('khamthaleso_links', JSON.stringify(customLinks));
+            document.getElementById('card-custom-link-count').textContent = customLinks.length;
+            renderCustomLinksModal();
+            showToast('บันทึกลิงก์งานตำบลเรียบร้อย');
+        }
+
+        function removeCustomLink(idx) {
+            customLinks.splice(idx, 1);
+            localStorage.setItem('khamthaleso_links', JSON.stringify(customLinks));
+            document.getElementById('card-custom-link-count').textContent = customLinks.length;
+            renderCustomLinksModal();
+        }
+
+        // --- Student Roster Modal (Top Right Button) ---
+        function openStudentModal() {
+            const html = `
+                <div class="font-sans space-y-4">
+                    <p class="text-xs text-slate-500">รายชื่อนักศึกษาชุดนี้จะถูกนำไปใช้ใน "สุ่มชื่อ", "แบ่งกลุ่ม", และ "พิมพ์ป้ายชื่อ" อัตโนมัติ (พิมพ์บรรทัดละ 1 ชื่อ)</p>
+                    <textarea id="students-textarea" rows="10" class="w-full p-3.5 rounded-2xl border border-slate-300 dark:border-slate-700 dark:bg-slate-800 text-sm leading-relaxed">${studentsList.join('\n')}</textarea>
+                    <div class="flex justify-end gap-2">
+                        <button onclick="saveStudentsList()" class="px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm">บันทึกรายชื่อนักศึกษา</button>
+                    </div>
+                </div>
+            `;
+            openWorkspaceModal('จัดการรายชื่อนักศึกษาในกลุ่ม', 'ศกร.ระดับตำบลขามทะเลสอ', 'fa-users', 'bg-blue-600', html);
+        }
+
+        function saveStudentsList() {
+            const lines = document.getElementById('students-textarea').value.split('\n').map(s => s.trim()).filter(Boolean);
+            if (lines.length === 0) { showToast('กรุณาระบุรายชื่ออย่างน้อย 1 คน', 'error'); return; }
+            studentsList = lines;
+            localStorage.setItem('khamthaleso_students', JSON.stringify(studentsList));
+            document.getElementById('header-student-count').textContent = studentsList.length;
+            closeWorkspaceModal();
+            showToast(`อัปเดตรายชื่อนักศึกษา (${studentsList.length} คน) เรียบร้อยแล้ว`);
+        }
+
+        // --- Stats Modal ---
+        function openStatsModal() {
+            const html = `
+                <div class="font-sans grid grid-cols-3 gap-4 text-center py-4">
+                    <div class="p-4 rounded-2xl bg-orange-50 dark:bg-orange-950/30 border border-orange-200">
+                        <div class="text-2xl font-bold text-orange-600">${usageStats.gamesPlayed}</div>
+                        <div class="text-xs text-slate-600 dark:text-slate-300 mt-1">ครั้งที่เปิดเล่นเกมในกลุ่ม</div>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-200">
+                        <div class="text-2xl font-bold text-emerald-600">${usageStats.plansCreated}</div>
+                        <div class="text-xs text-slate-600 dark:text-slate-300 mt-1">แผนการสอนที่สร้าง</div>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-blue-50 dark:bg-blue-950/30 border border-blue-200">
+                        <div class="text-2xl font-bold text-blue-600">${usageStats.worksheetsPrinted}</div>
+                        <div class="text-xs text-slate-600 dark:text-slate-300 mt-1">ใบงานที่สั่งพิมพ์</div>
+                    </div>
+                </div>
+            `;
+            openWorkspaceModal('สถิติการใช้งานเครื่องมือครู', 'ศกร.ระดับตำบลขามทะเลสอ', 'fa-chart-simple', 'bg-blue-600', html);
+        }
+    </script>
+</body>
+</html>
